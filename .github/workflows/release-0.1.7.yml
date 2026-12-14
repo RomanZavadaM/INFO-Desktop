@@ -93,7 +93,7 @@ jobs:
         run: cargo build --release -p info-desktop-cli
       - run: |
           mkdir artifact
-          find src-tauri/target/release/bundle -type f \( -name '*.AppImage' -o -name '*.deb' \) | while read -r f; do cp "$f" "artifact/$(basename "$f" | tr ' ' '-')"; done
+          find src-tauri/target/release/bundle -type f \( -name '*.AppImage' -o -name '*.deb' \) ! -name 'linuxdeploy*' | while read -r f; do cp "$f" "artifact/$(basename "$f" | tr ' ' '-')"; done
           test -n "$(find artifact -type f -print -quit)"
           tar -C src-tauri/target/release -czf artifact/INFO-Desktop-CLI_0.1.7_Linux_x64.tar.gz info-desktop-cli
           (cd artifact && sha256sum * > SHA256SUMS-Linux.txt)
