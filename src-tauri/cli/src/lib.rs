@@ -3,6 +3,7 @@
 
 use base64::engine::general_purpose::STANDARD as BASE64;
 use base64::Engine;
+use info_desktop_core::keyinfo::{self, KeyInfo, KeyState};
 use info_desktop_core::paths;
 use info_desktop_core::session::{self, BridgeRequest, SessionInfo};
 use info_desktop_core::transport;
@@ -29,6 +30,8 @@ pub const USAGE: &str = "INFO Desktop, консольний режим
   profile set --server АДРЕСА --port ПОРТ --device-id НОМЕР --ca-file ФАЙЛ
                                      зберегти профіль; ФАЙЛ містить значення server_ca_der з реєстраційного файлу
   status | channels                  перевірка зв'язку | список каналів
+  key status                         скільки ще діє ключ пристрою
+  key renew                          поновити ключ, поки він чинний (за 3 дні до кінця консоль попереджає)
   diagnostics                        звіт діагностики, який підготував сервер (лише читання)
   published --channel КОД [--hours N] [--limit N] [--offset N]
                                      опубліковані рядки каналу за останні години (за замовчуванням 72, до 720) для звірки з експортом; лише читання
@@ -73,6 +76,8 @@ pub enum Command {
     ProfileSet { server: String, port: u16, device_id: String, ca_file: String },
     Status,
     Channels,
+    KeyStatus,
+    KeyRenew,
     Diagnostics,
     Published { channel: String, hours: u32, limit: u32, offset: u32 },
     QueueList { limit: u32, cursor: u32, channel: String, bucket: String },
@@ -210,6 +215,11 @@ pub fn parse_args(args: &[String]) -> Result<Cli, String> {
                 Command::ProfileSet { server, port, device_id, ca_file }
             }
             _ => return Err("Невідома підкоманда profile (show або set)".to_string()),
+        },
+        "key" => match pop(&mut rest).as_deref() {
+            Some("status") => Command::KeyStatus,
+            Some("renew") => Command::KeyRenew,
+            _ => return Err("Невідома підкоманда key (status, renew)".to_string()),
         },
         "status" => Command::Status,
         "channels" => Command::Channels,
@@ -624,6 +634,55 @@ async fn run_remote(command: &Command, profile: &Backend) -> (i32, String) {
     }
 }
 
+const RE_REGISTER: &str = "Потрібна нова реєстрація пристрою: створіть реєстраційний файл на сервері (info desktop registration-create) і виберіть його у вікні застосунку «Імпортувати реєстрацію».";
+
+fn key_message(state: KeyState, expires_at: &str) -> Option<String> {
+    match state {
+        KeyState::Expiring(days) => Some(format!(
+            "Увага: ключ пристрою діє ще {days} дн. (до {expires_at}). Поновіть зараз: info-desktop-cli key renew"
+        )),
+        KeyState::Expired => Some(format!("Увага: строк ключа пристрою минув ({expires_at}). {RE_REGISTER}")),
+        KeyState::Ok(_) | KeyState::Unknown => None,
+    }
+}
+
+/// Попередження про ключ для команд, що звертаються до сервера. Друкується окремо від відповіді, щоб не псувати JSON.
+pub fn key_warning(cli: &Cli) -> Option<String> {
+    if matches!(cli.command, Command::ProfileShow | Command::ProfileSet { .. } | Command::KeyStatus | Command::KeyRenew) {
+        return None;
+    }
+    let profile = load_profile(&profile_path(cli.profile.as_deref()).ok()?).ok()?;
+    let expires_at = keyinfo::load(&paths::config_dir().ok()?, &profile.device_id)?;
+    key_message(keyinfo::state(Some(&expires_at), keyinfo::now_unix()), &expires_at)
+}
+
+fn key_status(device_id: &str, expires_at: Option<&str>, now: i64) -> String {
+    let (state, days) = match keyinfo::state(expires_at, now) {
+        KeyState::Ok(d) => ("ok", Some(d)),
+        KeyState::Expiring(d) => ("expiring", Some(d)),
+        KeyState::Expired => ("expired", Some(0)),
+        KeyState::Unknown => ("unknown", None),
+    };
+    serde_json::json!({"device_id": device_id, "expires_at": expires_at, "days_left": days, "state": state}).to_string()
+}
+
+async fn renew_key(profile: &Profile) -> (i32, String) {
+    let base = format!("https://{}:{}", profile.server.trim(), profile.port);
+    match transport::rotate_device(&base, &profile.device_id, &profile.server_ca_der).await {
+        Ok(expires_at) => {
+            let info = KeyInfo { device_id: profile.device_id.clone(), credential_expires_at: expires_at.clone() };
+            let saved = paths::config_dir().and_then(|d| keyinfo::save(&d, &info));
+            let note = match saved {
+                Ok(()) => String::new(),
+                Err(e) => format!(" (дату не записано: {e})"),
+            };
+            (EXIT_OK, format!("Ключ поновлено, діє до {expires_at}{note}"))
+        }
+        Err(e) if e.ends_with("HTTP 401") => (EXIT_REFUSED, format!("{e}. {RE_REGISTER}")),
+        Err(e) => (EXIT_NO_CONNECTION, e),
+    }
+}
+
 /// Виконує команду. Повертає код завершення й текст (для успіху його друкують у stdout, для помилки в stderr).
 pub async fn execute(cli: &Cli) -> (i32, String) {
     let path = match profile_path(cli.profile.as_deref()) {
@@ -652,6 +711,18 @@ pub async fn execute(cli: &Cli) -> (i32, String) {
                 Err(e) => (EXIT_FAILED, e),
             }
         }
+        Command::KeyStatus => match load_profile(&path) {
+            Ok(p) => {
+                let expires_at = paths::config_dir().ok().and_then(|d| keyinfo::load(&d, &p.device_id));
+                (EXIT_OK, key_status(&p.device_id, expires_at.as_deref(), keyinfo::now_unix()))
+            }
+            Err(e) => (EXIT_NO_CONNECTION, e),
+        },
+        // Поновлення йде напряму: ключ у сховищі ОС той самий, що й у вікна.
+        Command::KeyRenew => match load_profile(&path) {
+            Ok(p) => renew_key(&p).await,
+            Err(e) => (EXIT_NO_CONNECTION, e),
+        },
         other => match select_backend(cli.mode, &path).await {
             Ok(backend) => run_remote(other, &backend).await,
             Err((code, text)) => (code, text),
@@ -662,6 +733,20 @@ pub async fn execute(cli: &Cli) -> (i32, String) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn key_commands_and_warning_text() {
+        assert_eq!(parse_args(&args(&["key", "status"])).unwrap().command, Command::KeyStatus);
+        assert_eq!(parse_args(&args(&["key", "renew"])).unwrap().command, Command::KeyRenew);
+        assert!(parse_args(&args(&["key"])).is_err());
+        assert!(key_message(KeyState::Ok(10), "d").is_none());
+        assert!(key_message(KeyState::Unknown, "d").is_none());
+        assert!(key_message(KeyState::Expiring(3), "d").unwrap().contains("key renew"));
+        assert!(key_message(KeyState::Expired, "d").unwrap().contains("registration-create"));
+        let shown = key_status("dev-1", Some("2026-12-15T00:00:00Z"), keyinfo::parse_rfc3339("2026-12-13T00:00:00Z").unwrap());
+        assert!(shown.contains("expiring") && shown.contains("\"days_left\":2"), "{shown}");
+        assert!(key_status("dev-1", None, 0).contains("unknown"));
+    }
 
     fn args(list: &[&str]) -> Vec<String> {
         list.iter().map(|s| s.to_string()).collect()

@@ -24,3 +24,7 @@ Le bouton « Paramètres » dans l'en-tête : « Télécharger les paramètres a
 ## Mode console
 
 Le mode console (`info-desktop-cli`) fait comme la fenêtre : file d'attente, explication des routes, création et modification d'éléments, publication, paramètres XLSX et thèmes. Il fonctionne via la fenêtre ouverte (case « Autoriser la console à passer par cette fenêtre ») ou de manière autonome. Manuel complet : [CONSOLE_MANUAL](CONSOLE_MANUAL.md).
+
+## Durée de validité de la clé de l'appareil
+
+La clé est valable 30 jours. La fenêtre la renouvelle à la connexion lorsqu'il reste 7 jours ou moins. La console avertit 3 jours avant : `key status` affiche le temps restant, `key renew` renouvelle une clé encore valide. Après expiration (HTTP 401), importez un nouveau fichier d'enregistrement.

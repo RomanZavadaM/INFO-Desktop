@@ -24,3 +24,7 @@ Die Schaltfläche „Einstellungen“ in der Kopfzeile: „Aktuelle Einstellunge
 ## Konsolenmodus
 
 Der Konsolenmodus (`info-desktop-cli`) macht dasselbe wie das Fenster: Warteschlange, Routenerklärungen, Erstellen und Bearbeiten von Einträgen, Veröffentlichen, XLSX-Einstellungen und Themen. Er arbeitet über das geöffnete Fenster (Kontrollkästchen „Konsole über dieses Fenster arbeiten lassen“) oder eigenständig. Vollständige Anleitung: [CONSOLE_MANUAL](CONSOLE_MANUAL.md).
+
+## Gültigkeit des Geräteschlüssels
+
+Der Schlüssel gilt 30 Tage. Das Fenster erneuert ihn beim Verbinden, wenn höchstens 7 Tage bleiben. Die Konsole warnt 3 Tage vorher: `key status` zeigt die Restzeit, `key renew` erneuert einen noch gültigen Schlüssel. Nach Ablauf (HTTP 401) eine neue Registrierungsdatei importieren.

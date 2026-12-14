@@ -24,3 +24,7 @@ El botón «Ajustes» en la cabecera: «Descargar los ajustes actuales» guarda 
 ## Modo consola
 
 El modo consola (`info-desktop-cli`) hace lo mismo que la ventana: cola, explicación de rutas, crear y editar elementos, publicar, ajustes XLSX y temas. Funciona a través de la ventana abierta (casilla «Permitir que la consola funcione a través de esta ventana») o de forma independiente. Manual completo: [CONSOLE_MANUAL](CONSOLE_MANUAL.md).
+
+## Vigencia de la clave del dispositivo
+
+La clave vale 30 días. La ventana la renueva al conectar cuando quedan 7 días o menos. La consola avisa 3 días antes: `key status` muestra el tiempo restante, `key renew` renueva una clave aún válida. Si caducó (HTTP 401), importe un nuevo archivo de registro.

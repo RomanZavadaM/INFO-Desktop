@@ -82,6 +82,40 @@ pub async fn device_post(
     Ok(ReadonlyResponse { status, body })
 }
 
+#[derive(serde::Deserialize)]
+struct RotationResponse {
+    device_id: String,
+    device_secret: String,
+    credential_expires_at: String,
+}
+
+/// Поновлення ключа пристрою: чинний ключ міняється на новий, новий лягає у сховище ОС. Повертає нову дату кінця строку.
+/// `base` - адреса сервера `https://адреса:порт`. Прострочений або відкликаний ключ сервер відхиляє (401).
+pub async fn rotate_device(base: &str, device_id: &str, server_ca_der: &str) -> Result<String, String> {
+    let url = checked_url(&(base.trim().trim_end_matches('/').to_string() + "/api/info-desktop-registration/v1/rotate"))?;
+    let old_secret = registration::device_secret(device_id)?;
+    let payload = serde_json::json!({"device_id": device_id, "device_secret": old_secret});
+    let response = client_with_cert(server_ca_der)?
+        .request(reqwest::Method::POST, url)
+        .header(reqwest::header::CONTENT_TYPE, "application/json")
+        .header(reqwest::header::ACCEPT, "application/json")
+        .body(payload.to_string())
+        .send()
+        .await
+        .map_err(|error| error.to_string())?;
+    let status = response.status().as_u16();
+    let body = response.text().await.map_err(|error| error.to_string())?;
+    if !(200..300).contains(&status) {
+        return Err(format!("Credential rotation failed: HTTP {status}"));
+    }
+    let rotated: RotationResponse = serde_json::from_str(&body).map_err(|_| "Invalid rotation response".to_string())?;
+    if rotated.device_id != device_id {
+        return Err("Rotation response device mismatch".to_string());
+    }
+    registration::store_device_credential(&rotated.device_id, &rotated.device_secret)?;
+    Ok(rotated.credential_expires_at)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

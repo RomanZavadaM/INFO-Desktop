@@ -197,6 +197,7 @@ export function App(){
  const dirty=Boolean(selected)&&(editTitle!==(selected?.title??"")||editText!==(selected?.draft_text??"")||editChannel!==(selected?.channel??""));
  useEffect(()=>{setWhy(null);setEditTitle(selected?.title??"");setEditText(selected?.draft_text??"");setEditChannel(selected?.channel??"")},[selected]);
  useEffect(()=>{if(!dirty)return;const beforeUnload=(e:BeforeUnloadEvent)=>{e.preventDefault();e.returnValue=""};window.addEventListener("beforeunload",beforeUnload);return()=>window.removeEventListener("beforeunload",beforeUnload)},[dirty]);
+ useEffect(()=>{if(!deviceId.trim()||!credentialExpiry)return;invoke("remember_credential_expiry",{deviceId:deviceId.trim(),credentialExpiresAt:credentialExpiry}).catch(()=>{})},[deviceId,credentialExpiry]);
  useEffect(()=>{if(!server.trim()||!deviceId.trim()||!serverCaDer)return;invoke("console_bridge_sync",{enabled:consoleAllowed,server:server.trim(),deviceId:deviceId.trim(),serverCaDer}).catch(()=>{})},[consoleAllowed,server,deviceId,serverCaDer]);
  useEffect(()=>{let off:(()=>void)|undefined;let dead=false;listen<{method:string;path:string;status:number}>("console-activity",e=>setConsoleLast(`${e.payload.method} ${e.payload.path} \u2192 ${e.payload.status}`)).then(f=>{if(dead)f();else off=f}).catch(()=>{});return()=>{dead=true;off?.()}},[]);
 

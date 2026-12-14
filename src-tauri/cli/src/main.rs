@@ -1,4 +1,4 @@
-use info_desktop_cli::{execute, parse_args, EXIT_OK, EXIT_USAGE, USAGE};
+use info_desktop_cli::{execute, key_warning, parse_args, EXIT_OK, EXIT_USAGE, USAGE};
 
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
@@ -14,6 +14,9 @@ fn main() {
         .build()
         .expect("не вдалося запустити виконавець запитів");
     let (code, text) = runtime.block_on(execute(&cli));
+    if let Some(warning) = key_warning(&cli) {
+        eprintln!("{warning}");
+    }
     if code == EXIT_OK {
         println!("{text}");
     } else {

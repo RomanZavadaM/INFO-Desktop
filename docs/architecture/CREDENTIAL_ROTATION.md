@@ -1,18 +1,32 @@
-# INFO Desktop credential rotation
+# Строк і поновлення ключа пристрою
 
-The server owns credential lifetime.
+## Правила
+- Строк ключа визначає сервер; у INFO це **30 днів** від реєстрації або останнього поновлення.
+- Поновити можна лише **чинний** ключ. Прострочений або відкликаний ключ сервер відхиляє (HTTP 401): потрібна нова реєстрація.
+- Після поновлення старий ключ діє ще коротко (зараз 60 хвилин), щоб збій на боці клієнта не замкнув редактора.
+- Ключ лежить лише у захищеному сховищі системи. У файлах є тільки дата кінця строку (`key.json` у теці налаштувань).
 
-Desktop stores the non-secret expiry timestamp locally. On connect, if the
-credential expires within seven days, Desktop requests rotation before loading
-newsroom data.
+## Вікно застосунку
+Під час підключення, якщо до кінця строку лишилось не більше 7 днів, вікно саме поновлює ключ. Дій користувача не потрібно.
+Якщо застосунок довго не відкривали й строк минув, поновлення неможливе.
 
-Rotation:
-- authenticates with current device credential;
-- receives replacement secret;
-- replaces the secret in OS secure storage;
-- updates only the non-secret expiry timestamp in local settings.
+## Консоль
+Консоль ключ сама не поновлює, а попереджає й дає це зробити.
 
-The server keeps the old secret valid for a short grace period, currently 60
-minutes, so a transient client-side failure does not lock the editor out.
+| Команда | Що робить |
+|---|---|
+| `key status` | показує дату кінця строку, скільки днів лишилось і стан: `ok`, `expiring`, `expired`, `unknown` |
+| `key renew` | поновлює чинний ключ і записує нову дату |
 
-No user interaction is expected during normal rotation.
+Від **3 днів** до кінця кожна команда, що звертається до сервера, додає попередження (окремо від відповіді, у потік помилок).
+
+Стан `unknown` означає, що дату ще не записано: відкрийте вікно застосунку один раз або виконайте `key renew`.
+
+## Якщо ключ прострочено (помилка 401, `unauthorized`)
+1. На сервері INFO створити одноразовий реєстраційний файл: `info desktop registration-create АДРЕСА ПОРТ ФАЙЛ`.
+2. Передати файл на комп'ютер захищеним шляхом. У ньому одноразовий ключ: не пересилати в чати.
+3. У вікні застосунку: «Імпортувати реєстрацію», далі «Підключитися».
+4. Видалити файл на сервері, у проміжному сховищі й на комп'ютері.
+
+## Що не зроблено
+Попередження у самому вікні немає (воно поновлює ключ саме). Консоль не поновлює ключ без команди.

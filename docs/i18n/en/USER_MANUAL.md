@@ -24,3 +24,7 @@ The "Settings" button in the header: "Download current settings" saves the XLSX;
 ## Console mode
 
 Console mode (`info-desktop-cli`) does the same as the window: queue, route explanations, creating and editing items, publishing, XLSX settings and themes. It works through the open window (checkbox "Let the console work through this window") or standalone. Full manual: [CONSOLE_MANUAL](CONSOLE_MANUAL.md).
+
+## Device key lifetime
+
+The key is valid for 30 days. The window renews it on connect when 7 days or less remain. The console warns 3 days ahead: `key status` shows the remaining time, `key renew` renews a still valid key. After expiry (HTTP 401) import a new registration file.
