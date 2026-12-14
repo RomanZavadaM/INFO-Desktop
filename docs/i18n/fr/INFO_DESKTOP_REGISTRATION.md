@@ -1,13 +1,9 @@
-# Enregistrement du périphérique
+# Enregistrement de l'appareil
 
-**Identifier:** `info-desktop-registration/1`
+`info-desktop-registration/1`
 
-User flow: install Desktop → import registration file → activate device → work.
+Installez Desktop, importez le fichier d'enregistrement, activez l'appareil, travaillez. Le fichier contient serveur, port, identifiant et jeton à usage unique, leur expiration et la CA publique.
 
-The registration file carries server/port, one-time registration id/token, expiry and the public INFO Desktop CA. After enrollment the server returns `device_id` and a high-entropy `device_secret`.
+Après l'inscription le serveur renvoie `device_id` et `device_secret` ; le secret reste dans le magasin sécurisé, le serveur garde son empreinte.
 
-The reusable secret is stored only in the OS secure credential store. The server stores only its hash. Credentials can be rotated and a single device can be revoked independently.
-
-Current scopes include read scopes plus `item.write`, `item.create` and `publish.write` where authorized.
-
-The public CA in the registration file is not a secret and is used only by INFO Desktop transport; it is not installed globally into the operating system.
+La clé est valable 30 jours. `POST /api/info-desktop-registration/v1/rotate` en fournit une nouvelle ; l'ancienne fonctionne un moment (60 minutes). Une clé expirée ou révoquée est refusée (401).

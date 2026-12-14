@@ -1,9 +1,7 @@
 # INFO Desktop — Roadmap
 
-ERLEDIGT: Anwendungsgrundlage, sieben Sprachen, Registrierung/TLS, echte Warteschlange/Beitrag/Medien, Editoraktionen mit Scopes, Produktionsabnahme der manuellen Erstellung, Merge in main, öffentliches Release v0.1.1.
+Erledigt: Registrierung, Warteschlange und Editor, XLSX und Themen, Ersteinrichtung, Konsolenmodus, Schlüsselerneuerung (0.1.7).
 
-Als Nächstes: Dateinamen der Prüfsummen ohne Leerzeichen; Richtlinie für Signierung/Notarisierung/Updater (Entwurf wartet auf die Entscheidung des Eigentümers); Abnahme auf INFO `20261022-1730` (Kanäle Nachrichten und Alarme); „Warum“ (warum ein Beitrag in einen Kanal kam oder nicht) und „Was ändert sich“ (Probe einer XLSX-Einstellungsdatei auf dem Server); bewusste Veröffentlichungsabnahme mit Zustimmung des Eigentümers.
+Als Nächstes: Windows-Abnahme des Fensters; Prüfung unter macOS und Linux; Signierung und Notarisierung (Entscheidung des Eigentümers); bei Bedarf eine Warnung im Fenster.
 
-Später: TikTok/Facebook-Adapter, weitere INFO-kompatible Server, XLSX-Einstellungseditor, Updater.
-
-Harte Grenze: Produktions-VPN/Netzwerk/Firewall/SSH dürfen ohne gesonderte ausdrückliche Entscheidung des Eigentümers nicht geändert werden.
+Feste Grenze: Produktions-VPN, Netzwerk, Firewall und SSH werden nicht ohne gesonderten Beschluss geändert.

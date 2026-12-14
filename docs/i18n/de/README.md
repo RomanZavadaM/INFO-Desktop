@@ -12,3 +12,5 @@
 - [Geräteregistrierung](INFO_DESKTOP_REGISTRATION.md)
 - [Release-Index](RELEASE_INDEX.md)
 - [Roadmap](ROADMAP.md)
+- [INFO Desktop Konsolenmodus: Anleitung](CONSOLE_MANUAL.md)
+- [v0.1.7](RELEASE_NOTES_0.1.7.md)

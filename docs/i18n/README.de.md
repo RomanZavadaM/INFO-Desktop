@@ -1,11 +1,12 @@
 # INFO Desktop
 
-**INFO Desktop 0.1.6 stabil — Windows / Linux / macOS:** [Herunterladen](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.6). Neu: Formular für die Ersteinrichtung. Vorherige stabile Version: [0.1.5](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.5).
+**INFO Desktop 0.1.7 — Windows / Linux / macOS:** [Herunterladen](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.7). Neu in 0.1.7: Warnung und Erneuerung des Geräteschlüssels in der Konsole (`key status`, `key renew`), nur lesend `diagnostics` und `published`.
 
 ## Funktionen
 
 - Verbindung zu einem echten INFO-Server über `info-desktop-protocol/1`, einmalige Geräteregistrierung;
 - das Gerätegeheimnis liegt nur im sicheren Speicher des Betriebssystems;
+- der Geräteschlüssel gilt 30 Tage: das Fenster erneuert ihn, die Konsole warnt 3 Tage vorher und erneuert ihn mit `key renew`;
 - Kanäle, vollständige Warteschlange, Materialdetails, Quellen, Übersetzungen und zwischengespeicherte Medien;
 - Titel, Text und Kanal bearbeiten; speichern, überspringen, zurückstellen, veröffentlichen;
 - manuelles Anlegen von Materialien, Vorschau im Telegram-Stil;
@@ -49,6 +50,6 @@ Siehe [Build](../BUILD.md), [Benutzerhandbuch](../guides/USER_MANUAL.md), [Proto
 
 ## Release-Status
 
-Aktuell stabil ist **v0.1.6**. Pakete für Windows, Linux und macOS sind in den GitHub Releases veröffentlicht.
+Aktuell stabil ist **v0.1.7**. Pakete für Windows, Linux und macOS sind in den GitHub Releases veröffentlicht.
 
 **Copyright © 2026 Roman Zavada (Роман Завада). All rights reserved. Proprietary software.**

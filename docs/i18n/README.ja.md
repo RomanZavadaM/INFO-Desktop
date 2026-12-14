@@ -1,11 +1,12 @@
 # INFO Desktop
 
-**INFO Desktop 0.1.6 安定版 — Windows / Linux / macOS:** [ダウンロード](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.6)。新機能：初期設定フォーム。前回の安定版：[0.1.5](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.5)。
+**INFO Desktop 0.1.7 — Windows / Linux / macOS:** [ダウンロード](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.7). 0.1.7 の新機能：コンソールからのキー警告と更新（`key status`、`key renew`）、読み取り専用の `diagnostics` と `published`。
 
 ## 機能
 
 - `info-desktop-protocol/1` で実際の INFO サーバーに接続、端末の一度限りの登録；
 - 端末のシークレットは OS の安全な保管領域にのみ保存；
+- デバイスキーは30日有効：ウィンドウが更新し、コンソールは3日前に警告して `key renew` で更新します。
 - チャンネル、全待ちキュー、項目の詳細、出典、翻訳、キャッシュ済みメディア；
 - タイトル・本文・チャンネルの編集、保存・スキップ・保留・公開；
 - 手動での項目作成、Telegram 風プレビュー；
@@ -49,6 +50,6 @@ npm run tauri build
 
 ## リリース状況
 
-現在の安定版は **v0.1.6** です。Windows・Linux・macOS 向けパッケージは GitHub Releases で公開されています。
+現在の安定版は **v0.1.7** です。Windows・Linux・macOS 向けパッケージは GitHub Releases で公開されています。
 
 **Copyright © 2026 Roman Zavada (Роман Завада). All rights reserved. Proprietary software.**

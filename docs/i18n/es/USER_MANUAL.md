@@ -1,30 +1,47 @@
 # INFO Desktop — Manual de usuario
 
-1. Install INFO Desktop.
-2. Select the interface language.
-3. Import the administrator-provided registration file.
-4. Activate the device once; the reusable secret is stored in the OS secure credential store.
-5. Connect to the INFO server.
-6. Select a channel and item from the editorial queue.
-7. Review sources/media, edit title/text/channel and save.
-8. Use skip/defer/create/publish only when the server grants the required scopes.
+Versión estable actual: **0.1.7**. [Descargar](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.7)
 
-Manual create sends title, text, channel and optional source URL to the server and places the result into the normal editorial queue.
+## Dos cosas distintas
 
-Desktop no accede directamente a SQLite, no usa SSH como protocolo de aplicación, guarda los secretos reutilizables solo en el almacén seguro del SO y usa permisos por scope.
+- **Las acciones manuales** (guardar, omitir, aplazar, crear, publicar) van directamente al servidor y no se escriben en XLSX.
+- **Los ajustes XLSX y los temas** cambian las reglas automáticas de los canales en producción.
 
-La aceptación en producción del 20/10/2026 con INFO 20261020-2040 confirmó la creación manual de extremo a extremo. No se realizó ningún SEND público de Telegram.
+## Conexión
 
-## Ajustes del servidor (XLSX)
-El botón «Ajustes» en la cabecera: «Descargar los ajustes actuales» guarda el XLSX; el archivo editado se elige con «Elegir archivo XLSX» - el servidor solo lo comprueba y muestra un resumen; «Aplicar el archivo comprobado» lo aplica tras la confirmación; «Revertir la última aplicación» devuelve el estado anterior. Requiere los scopes `settings.read` y `settings.write` (se otorgan en el registro). La prueba «qué cambia en 48 horas» aún se ejecuta en el servidor con `info xlsx try-pending`.
-
-### Prueba y temas
-«Prueba: qué cambia en 48 h» inicia un cálculo en el servidor (unos minutos) y muestra un informe por canal. Pestaña «Temas»: elija un tema, edite las palabras (`palabra*` - inicio de palabra, `palabra!` - exactamente esta forma), compruébelas con un titular de ejemplo y guárdelas; la reversión está en «Ajustes».
-
-## Modo consola
-
-El modo consola (`info-desktop-cli`) hace lo mismo que la ventana: cola, explicación de rutas, crear y editar elementos, publicar, ajustes XLSX y temas. Funciona a través de la ventana abierta (casilla «Permitir que la consola funcione a través de esta ventana») o de forma independiente. Manual completo: [CONSOLE_MANUAL](CONSOLE_MANUAL.md).
+1. Instale INFO Desktop y elija el idioma.
+2. Importe el archivo de registro entregado por el administrador.
+3. El dispositivo se activa una vez; la clave queda en el almacén seguro del sistema.
+4. Pulse **Conectar**.
 
 ## Vigencia de la clave del dispositivo
 
-La clave vale 30 días. La ventana la renueva al conectar cuando quedan 7 días o menos. La consola avisa 3 días antes: `key status` muestra el tiempo restante, `key renew` renueva una clave aún válida. Si caducó (HTTP 401), importe un nuevo archivo de registro.
+La clave vale 30 días. La ventana la renueva al conectar cuando quedan 7 días o menos, así que abra la aplicación al menos cada tres semanas. Si aparece «HTTP 401», ha caducado: importe un nuevo archivo de registro. La consola avisa 3 días antes.
+
+## Trabajo con la cola
+
+- a la izquierda los canales, en el centro la cola editorial, a la derecha el material con fuentes, traducciones y multimedia;
+- edite título, texto y canal y pulse **Guardar**, o guarde y pase al siguiente;
+- **Omitir**, **+1 hora**, **Crear** y **Publicar** solo si el servidor concede el permiso.
+
+El editor muestra el texto con formato; B, I, U, cita y enlace actúan sobre la selección, «Código HTML» abre el código. Al pegar entra texto sin formato.
+
+## Primera configuración
+
+El botón «Primera configuración» funciona sin servidor y crea `info-first-setup.xlsx` en su equipo; no se envía nada. Copie el archivo al servidor, cárguelo con la opción 1 de `info menu` y después bórrelo: contiene datos de acceso.
+
+## Ajustes del servidor (XLSX)
+
+En «Ajustes»: descargue el archivo actual, edite una copia, compruébela, ejecute la prueba «qué cambia», aplique tras confirmar; «Revertir» vuelve al estado anterior. Requiere `settings.read` y `settings.write`.
+
+«Temas»: elija un tema, edite palabras (`palabra*` — inicio de palabra, `palabra!` — esta forma exacta), compruebe con un titular y guarde.
+
+Ajustes y temas cambian canales **en producción**. Revertir no borra lo publicado; haga siempre la prueba antes.
+
+## Modo consola
+
+`info-desktop-cli` hace lo mismo que la ventana, a través de ella o de forma autónoma. Manual: [CONSOLE_MANUAL](CONSOLE_MANUAL.md).
+
+## Seguridad
+
+No entregue a terceros el archivo de registro ni la clave. La clave solo está en el almacén seguro del sistema.

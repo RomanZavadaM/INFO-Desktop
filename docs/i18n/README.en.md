@@ -1,11 +1,12 @@
 # INFO Desktop
 
-**INFO Desktop 0.1.6 stable — Windows / Linux / macOS:** [Download](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.6). New: first-setup form. Previous stable: [0.1.5](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.5).
+**INFO Desktop 0.1.7 — Windows / Linux / macOS:** [Download](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.7). New in 0.1.7: device key warning and renewal from the console (`key status`, `key renew`), read-only `diagnostics` and `published`.
 
 ## What it does
 
 - connects to a real INFO server through `info-desktop-protocol/1`, one-time device registration;
 - the device secret is stored only in the OS secure credential store;
+- the device key is valid for 30 days: the window renews it, the console warns 3 days ahead and renews it with `key renew`;
 - reads channels, the full pending queue, item details, sources, translations and cached media;
 - edits title, text and channel; saves, skips, defers and publishes items;
 - creates manual items, Telegram-style preview;
@@ -49,6 +50,6 @@ See [Build](../BUILD.md), [User manual](../guides/USER_MANUAL.md), [Protocol](..
 
 ## Release status
 
-Current stable is **v0.1.6**. Packages for Windows, Linux and macOS are published on GitHub Releases.
+Current stable is **v0.1.7**. Packages for Windows, Linux and macOS are published on GitHub Releases.
 
 **Copyright © 2026 Roman Zavada (Роман Завада). All rights reserved. Proprietary software.**

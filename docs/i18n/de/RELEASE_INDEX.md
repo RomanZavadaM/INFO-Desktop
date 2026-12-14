@@ -1,13 +1,14 @@
-# INFO Desktop — Release-Index
+# INFO Desktop — Release-Verzeichnis
 
-## Unveröffentlichter Source — 0.1.5 development
-Nach stable v0.1.4 ist der Source **0.1.5 / development**. Das ist noch kein GitHub Release und ersetzt stable v0.1.4 nicht. 0.1.5 erst nach Prüfungen und praktischer Abnahme in einem separaten Release-Prozess veröffentlichen.
+## Aktuelle stabile Version:
 
-## Aktuell stabil
-[v0.1.4](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.4) — 24. Oktober 2026. Release-Workflow **40128755256: SUCCESS**. Acht Anwendungspakete plus vier SHA256-Dateien. Enthält visuellen Editor, Windows-Console-Fix und XLSX-Exports mit Zeitstempel. Die manuelle Windows-WebView2-Abnahme steht noch aus.
+[v0.1.7](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.7) — 14.12.2026. Neu in 0.1.7: Warnung und Erneuerung des Geräteschlüssels in der Konsole (`key status`, `key renew`), nur lesend `diagnostics` und `published`.
 
-## Frühere Releases
-- [v0.1.4-1](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.4-1) — Pre-Release.
-- [v0.1.3](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.3) — vorheriger Stable.
-- [v0.1.2](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.2) — 22. Oktober 2026.
-- [v0.1.1](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.1) — 20. Oktober 2026.
+## Frühere Versionen
+
+- [v0.1.6](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.6)
+- [v0.1.5](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.5)
+- [v0.1.4](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.4)
+- [v0.1.3](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.3)
+- [v0.1.2](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.2)
+- [v0.1.1](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.1)

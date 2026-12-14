@@ -1,30 +1,47 @@
 # INFO Desktop — ユーザーマニュアル
 
-1. Install INFO Desktop.
-2. Select the interface language.
-3. Import the administrator-provided registration file.
-4. Activate the device once; the reusable secret is stored in the OS secure credential store.
-5. Connect to the INFO server.
-6. Select a channel and item from the editorial queue.
-7. Review sources/media, edit title/text/channel and save.
-8. Use skip/defer/create/publish only when the server grants the required scopes.
+現在の安定版： **0.1.7**. [ダウンロード](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.7)
 
-Manual create sends title, text, channel and optional source URL to the server and places the result into the normal editorial queue.
+## 二つの異なる操作
 
-Desktop は SQLite に直接アクセスせず、SSH をアプリケーションプロトコルに使わず、再利用可能なデバイス秘密情報を OS の安全なストレージにのみ保存し、サーバーの scope 権限を使用します。
+- **手動の編集操作**（保存、スキップ、延期、作成、公開）はサーバーへ直接送られ、XLSX には書き込まれません。
+- **XLSX 設定とトピック**は、稼働中チャンネルの自動ルールを変更します。
 
-2026-10-20 の INFO 20261020-2040 本番受入で手動記事作成を end-to-end で確認しました。公開 Telegram SEND は実行していません。
+## 接続
 
-## サーバー設定（XLSX）
-ヘッダーの「設定」ボタン：「現在の設定をダウンロード」で XLSX を保存し、編集したファイルは「XLSX ファイルを選択」で選びます。サーバーは確認のみ行い概要を表示します。「確認済みファイルを適用」は確認後に適用し、「最後の適用を元に戻す」は直前の状態に戻します。スコープ `settings.read` と `settings.write` が必要です（登録時に付与）。「48時間での変更」の試行は現在サーバーで `info xlsx try-pending` により実行します。
-
-### 試行とトピック
-「試行：48時間での変更」はサーバーで計算（数分）を開始し、チャンネルごとのレポートを表示します。「トピック」タブ：トピックを選び、単語を編集（`単語*` - 単語の先頭、`単語!` - この形のみ）し、見出しの例で確認して保存します。元に戻す操作は「設定」にあります。
-
-## コンソールモード
-
-コンソールモード（`info-desktop-cli`）はウィンドウと同じことを行います：キュー、ルートの説明、項目の作成と編集、公開、XLSX 設定とテーマ。開いているウィンドウ（チェックボックス「このウィンドウ経由でコンソールを動作させる」）経由、または単独で動作します。完全なマニュアル：[CONSOLE_MANUAL](CONSOLE_MANUAL.md)。
+1. INFO Desktop をインストールし、表示言語を選びます。
+2. 管理者が発行した登録ファイルを読み込みます。
+3. 端末の有効化は一度だけです。キーは OS の安全な保管庫に保存されます。
+4. **接続**を押します。
 
 ## デバイスキーの有効期限
 
-キーの有効期間は30日です。残り7日以下で接続すると、ウィンドウが自動で更新します。コンソールは3日前から警告します。`key status` で残り期間を確認し、`key renew` で有効なキーを更新します。期限切れ（HTTP 401）の場合は、新しい登録ファイルを読み込んでください。
+キーの有効期間は30日です。残り7日以下で接続するとウィンドウが自動で更新するため、少なくとも3週間に一度はアプリを開いてください。「HTTP 401」は期限切れです。新しい登録ファイルを読み込んでください。コンソールは3日前から警告します。
+
+## キューでの作業
+
+- 左にチャンネル、中央に編集キュー、右に選択した項目（情報源、翻訳、メディア）。
+- タイトル、本文、チャンネルを編集して**保存**、または保存して次へ進みます。
+- **スキップ**、**+1時間**、**作成**、**公開**はサーバーが権限を与えた場合のみ。
+
+エディターは書式付きで表示します。B、I、U、引用、リンクは選択範囲に適用され、「HTMLコード」でソースを開きます。貼り付けはプレーンテキストです。
+
+## 初期設定
+
+「初期設定」ボタンはサーバーなしで動き、`info-first-setup.xlsx` をあなたの PC に作成します。何も送信されません。ファイルをサーバーに置き、`info menu` の項目1で読み込んだ後、アクセス情報が含まれるため削除してください。
+
+## サーバー設定（XLSX）
+
+「設定」で現在のファイルを取得し、コピーを編集して確認し、「何が変わるか」の試行後、確認して適用します。「ロールバック」で前の状態に戻ります。`settings.read` と `settings.write` の権限が必要です。
+
+「トピック」：トピックを選び、語を編集します（`語*` は語頭、`語!` はその形のみ）。見出し例で確認して保存します。
+
+設定とトピックは**稼働中**のチャンネルを変更します。ロールバックしても公開済みの投稿は消えません。必ず先に試行してください。
+
+## コンソールモード
+
+`info-desktop-cli` はウィンドウと同じ操作を、開いたウィンドウ経由または単独で行います。マニュアル： [CONSOLE_MANUAL](CONSOLE_MANUAL.md).
+
+## セキュリティ
+
+登録ファイルやデバイスキーを他人に渡さないでください。キーは OS の安全な保管庫にのみ存在します。

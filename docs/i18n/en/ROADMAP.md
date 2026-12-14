@@ -1,9 +1,7 @@
 # INFO Desktop — Roadmap
 
-DONE: application foundation, seven languages, registration/TLS, real queue/item/media, scoped editor actions, manual-create production acceptance, merge to main, public Release v0.1.1.
+Done: registration, queue and editor, XLSX and topics, first setup, console mode, key renewal (0.1.7).
 
-Next: checksum file names without spaces; signing/notarization/updater policy (draft awaiting the owner's decision); acceptance on INFO `20261022-1730` (channels News and Alerts); "Why" (why an item did or did not enter a channel) and "What changes" (probe of an XLSX settings file on the server); deliberate publish acceptance with owner authorization.
+Next: Windows acceptance of the window; macOS and Linux checks; signing and notarization (owner's decision); a key warning in the window if needed.
 
-Later: TikTok/Facebook adapters, other INFO-compatible servers, XLSX settings editor, updater.
-
-Hard boundary: production VPN/network/firewall/SSH must not be changed without a separate explicit owner decision.
+Hard boundary: production VPN, network, firewall and SSH are not changed without a separate owner decision.

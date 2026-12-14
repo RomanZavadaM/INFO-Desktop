@@ -1,14 +1,7 @@
 # INFO Desktop — 시스템 개요
 
-INFO Desktop is a separate cross-platform editorial workstation for INFO-compatible servers.
+INFO Desktop은 INFO 호환 서버를 위한 별도의 편집 작업 환경입니다. 클라이언트는 화면, 언어, 미리보기, 허용된 작업을 맡고 서버는 데이터, 권한, 라우팅, 게시, 감사를 맡습니다. Desktop은 **두 번째 서버가 아닙니다**.
 
-The Desktop client owns UI, localization, navigation, previews and permitted editor actions. The server owns data, permissions, routing, quality, translations, publication, validation and audit.
+전송: `info-desktop-protocol/1`, 사설 CA의 TLS, 인증된 GET과 권한 있는 POST, 키는 보안 저장소. INFO 게이트웨이는 VPN 전용입니다.
 
-Desktop is **not a second server**: it has no direct database access and does not duplicate server business logic.
-
-Transport: `info-desktop-protocol/1`, TLS, authenticated GET + scoped POST, OS secure credential storage. The current production gateway remains VPN-only.
-
-2026-10-20 INFO 20261020-2040 운영 검증에서 수동 기사 생성이 end-to-end로 확인되었습니다. 공개 Telegram SEND는 수행하지 않았습니다.
-
-## 콘솔 모드
-콘솔 `info-desktop-cli`(패키지 `src-tauri/cli`)와 창은 공통 패키지 `src-tauri/core`(등록, 전송, 경로, 프로필, 로컬 브리지)와 같은 프로토콜 `info-desktop-protocol/1`을 사용하며 프로토콜은 변경되지 않았습니다. 열려 있는 창을 통할 때 콘솔은 사용자의 동의로 동작합니다: 로컬 127.0.0.1 입구와 일회용 세션 암호, 장치 키는 전달되지 않습니다. 독립 모드에서 콘솔은 연결 프로필(창이 기록)과 OS 자격 증명 저장소의 키를 사용합니다. `scripts/check-static.mjs` 검사는 모든 네이티브 모듈에서 편집용 POST 하나와 키용 POST 두 개가 유지되도록 확인합니다.
+콘솔과 창은 `src-tauri/core`를 공유합니다. 만료일(키 제외)은 `key.json`에 저장하고 갱신은 공통 전송 계층을 거칩니다.

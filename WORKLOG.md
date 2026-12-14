@@ -184,3 +184,8 @@ Do not alter production VPN/network/firewall/SSH without explicit owner approval
 - Desktop PR #10 together with INFO PR #30: checked XLSX plan digest, probe report tied to that plan, stale-report reset after uploading another file, warning before unprobed apply, guarded apply with expected digest.
 - No production install, public publication, or stable version change.
 - Remaining acceptance: CI for both repositories, install compatible server release, real Desktop import/probe/apply/rollback on a disposable test configuration. Rollback history/provenance and fuller theme/condition editor remain separate unfinished scope.
+
+## 14.12.2026
+- Консоль отримала 401: минув 30-денний ключ. Додано `key status`, `key renew`, попередження за 3 дні (PR 38); перевірено на Windows зі справжнім сервером.
+- Закріплено `@tauri-apps/api ~2.12.4` (збірка падала на 2.13).
+- Випуск 0.1.7 і оновлення документації сімома мовами за словом власника.
