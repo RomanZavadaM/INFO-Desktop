@@ -19,7 +19,7 @@ jobs:
       - run: npm run tauri build -- --bundles deb,appimage
       - run: |
           mkdir artifact
-          find src-tauri/target/release/bundle -type f \( -name '*.AppImage' -o -name '*.deb' \) -exec cp {} artifact/ \;
+          find src-tauri/target/release/bundle -type f \( -name '*.AppImage' -o -name '*.deb' \) ! -name 'linuxdeploy*' -exec cp {} artifact/ \;
           test -n "$(find artifact -type f -print -quit)"
           sha256sum artifact/* > artifact/SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
