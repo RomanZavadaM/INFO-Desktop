@@ -6,7 +6,7 @@ use tauri::command;
 
 use info_desktop_core::registration;
 use info_desktop_core::transport;
-use info_desktop_core::{paths, profile, session};
+use info_desktop_core::{keyinfo, paths, profile, session};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 use tauri::{AppHandle, Emitter, State};
@@ -150,13 +150,6 @@ async fn device_get_preview(
 }
 
 
-#[derive(Deserialize)]
-struct RotationResponse {
-    device_id: String,
-    device_secret: String,
-    credential_expires_at: String,
-}
-
 #[derive(Serialize)]
 struct RotationResult {
     device_id: String,
@@ -170,39 +163,11 @@ async fn rotate_device_credential(
     device_id: String,
     server_ca_der: String,
 ) -> Result<RotationResult, String> {
-    let base = server.trim().trim_end_matches('/');
-    let url = checked_url(&(base.to_string() + "/api/info-desktop-registration/v1/rotate"))?;
-    let old_secret = registration::device_secret(&device_id)?;
-    let payload = serde_json::json!({
-        "device_id": device_id,
-        "device_secret": old_secret,
-    });
-
-    let response = client_with_cert(&server_ca_der)?
-        .request(reqwest::Method::POST, url)
-        .header(reqwest::header::CONTENT_TYPE, "application/json")
-        .header(reqwest::header::ACCEPT, "application/json")
-        .body(payload.to_string())
-        .send()
-        .await
-        .map_err(|error| error.to_string())?;
-
-    let status = response.status().as_u16();
-    let body = response.text().await.map_err(|error| error.to_string())?;
-    if status < 200 || status >= 300 {
-        return Err(format!("Credential rotation failed: HTTP {status}"));
-    }
-
-    let rotated: RotationResponse =
-        serde_json::from_str(&body).map_err(|_| "Invalid rotation response".to_string())?;
-    if rotated.device_id != device_id {
-        return Err("Rotation response device mismatch".to_string());
-    }
-    registration::store_device_credential(&rotated.device_id, &rotated.device_secret)?;
+    let credential_expires_at = transport::rotate_device(&server, &device_id, &server_ca_der).await?;
 
     Ok(RotationResult {
-        device_id: rotated.device_id,
-        credential_expires_at: rotated.credential_expires_at,
+        device_id,
+        credential_expires_at,
         storage: "os-secure-store".to_string(),
     })
 }
@@ -298,11 +263,18 @@ fn console_bridge_sync(
     session::write_session(&session_file, &session::SessionInfo { port, token: shared.token.clone() })
 }
 
+/// Дата кінця строку ключа (без ключа): її читає консоль, щоб попередити заздалегідь.
+#[command]
+fn remember_credential_expiry(device_id: String, credential_expires_at: String) -> Result<(), String> {
+    let info = keyinfo::KeyInfo { device_id: device_id.trim().to_string(), credential_expires_at };
+    keyinfo::save(&paths::config_dir()?, &info)
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     let app = tauri::Builder::default()
         .manage(ConsoleState::default())
-        .invoke_handler(tauri::generate_handler![import_registration_text, activate_registration, rotate_device_credential, device_get, device_post, device_get_preview, console_bridge_sync])
+        .invoke_handler(tauri::generate_handler![import_registration_text, activate_registration, rotate_device_credential, device_get, device_post, device_get_preview, console_bridge_sync, remember_credential_expiry])
         .build(tauri::generate_context!())
         .expect("error while building INFO Desktop");
     app.run(|_app, event| {

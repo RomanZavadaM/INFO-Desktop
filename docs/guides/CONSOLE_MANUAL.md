@@ -22,6 +22,7 @@
 
 | Що зробити | Команда |
 |---|---|
+| Строк ключа пристрою | `key status`, `key renew` |
 | Список каналів | `channels` |
 | Звіт діагностики сервера (лише читання; якщо сервер його готує) | `diagnostics` |
 | Опубліковані рядки каналу для звірки з експортом (лише читання) | `published --channel КОД [--hours N]` |
@@ -33,6 +34,16 @@
 | Пропустити, відкласти, опублікувати | `skip НОМЕР`, `defer НОМЕР [--minutes N]`, `publish НОМЕР` |
 | Налаштування XLSX | `settings status`, `settings download --out ФАЙЛ`, `settings check ФАЙЛ`, `settings probe [--hours N]`, `settings probe-status`, `settings apply [--without-probe] [--yes]`, `settings rollback [--yes]` |
 | Теми й слова | `themes list`, `themes test ...`, `themes save ...` |
+
+## Строк ключа пристрою
+Ключ діє 30 днів від реєстрації або останнього поновлення. За 3 дні до кінця консоль попереджає після кожної команди.
+
+```
+info-desktop-cli key status
+info-desktop-cli key renew
+```
+
+Прострочений ключ поновити не можна: потрібна нова реєстрація. Докладно: [строк і поновлення ключа](../architecture/CREDENTIAL_ROTATION.md).
 
 ## Як зі зміною налаштувань
 Спершу `settings check` (перевірка файлу без застосування), потім `settings probe` і `settings probe-status` («що зміниться»), потім `settings apply`. Без `--yes` команда лише показує, що було б застосовано. Застосовується рівно той файл, який перевірено (за відбитком). Без проби застосування відмовляє, якщо не додати `--without-probe`. Відкат: `settings rollback --yes`.
