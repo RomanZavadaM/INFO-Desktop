@@ -1,44 +1,61 @@
-# Mode console d'INFO Desktop : manuel court
+# Mode console d'INFO Desktop : manuel
 
-État : publié dans 0.1.5. Deux modes : via la fenêtre ouverte de l'application et de manière autonome.
+État : version stable 0.1.7. Deux modes : par la fenêtre ouverte et autonome.
 
-## Ce que c'est
-Le programme `info-desktop-cli` fait ce que fait la fenêtre : affiche la file d'attente, explique les routes, crée et modifie des éléments, publie, travaille avec les paramètres XLSX. La clé de l'appareil provient du même magasin sécurisé du système que celle de la fenêtre et n'est jamais affichée.
+## Présentation
+
+`info-desktop-cli` affiche la file, explique les routes, crée, modifie et publie, gère les réglages XLSX et les thèmes. La clé vient du même magasin sécurisé et n'est jamais affichée.
 
 ## Modes
-- **Via la fenêtre ouverte (connexion partagée).** Dans la fenêtre, cochez « Autoriser la console à passer par cette fenêtre » (désactivé par défaut). Tant que la fenêtre est ouverte, la console utilise sa connexion : VPN et clé sont déjà configurés et la clé n'est jamais transmise. L'entrée est locale à cet ordinateur (127.0.0.1) et protégée par un mot de passe de session à usage unique stocké dans le dossier de paramètres de l'utilisateur. La fenêtre affiche chaque action de la console à côté de la case.
-- **Autonome.** Pas besoin de fenêtre : la console se connecte seule au serveur avec le profil de connexion et la clé du magasin du système. La fenêtre écrit le profil à chaque connexion (adresse, port, numéro d'appareil, certificat du serveur ; sans clés) ; il peut aussi être défini à la main (`profile set`).
-- Choix : `--mode auto` (par défaut : la fenêtre si elle est ouverte et l'autorise, sinon autonome), `--mode app` (fenêtre seulement), `--mode alone` (autonome seulement). Un `--profile` explicite sans `--mode` signifie autonome.
+
+- **Par la fenêtre ouverte :** cochez « Autoriser la console à travailler par cette fenêtre ». Accès local (127.0.0.1) avec mot de passe à usage unique ; la clé n'est pas transmise.
+- **Autonome :** utilise le profil de connexion écrit par la fenêtre (sans clés) et la clé du système.
+- `--mode auto` (défaut), `--mode app`, `--mode alone` ; `--profile` sans `--mode` signifie autonome.
 
 ## Premier lancement
-1. Connectez-vous dans la fenêtre comme d'habitude (sous Windows avec notre serveur, le VPN doit être actif).
-2. La fenêtre écrit le profil elle-même. Seulement si nécessaire à la main : `info-desktop-cli profile set --server ADRESSE --port PORT --device-id NUMÉRO --ca-file FICHIER` ; le fichier contient la valeur `server_ca_der` du fichier d'enregistrement.
-3. Vérifiez la connexion : `info-desktop-cli status`.
+
+1. Connectez-vous dans la fenêtre (avec notre serveur le VPN doit être actif).
+2. La fenêtre écrit le profil ; à la main : `profile set --server ADDRESS --port PORT --device-id ID --ca-file FILE`.
+3. Vérifiez : `info-desktop-cli status`.
 
 ## Commandes
-`info-desktop-cli` sans arguments affiche l'aide complète.
+
+Lancez `info-desktop-cli` sans arguments pour l'aide complète.
 
 | Tâche | Commande |
 |---|---|
 | Liste des canaux | `channels` |
-| Rapport de diagnostic du serveur (lecture seule, si le serveur le prépare) | `diagnostics` |
-| Lignes publiées d'un canal pour rapprocher d'un export (lecture seule) | `published --channel КОД [--hours N]` |
-| File d'attente | `queue list [--limit N] [--cursor N] [--channel CODE] [--bucket GROUPE]` |
-| Élément avec sources | `queue show ID` |
+| Rapport de diagnostic du serveur (lecture seule) | `diagnostics` |
+| Lignes publiées d'un canal (lecture seule) | `published --channel CODE [--hours N]` |
+| Validité de la clé | `key status`, `key renew` |
+| File | `queue list [--limit N] [--cursor N] [--channel CODE] [--bucket GROUP]` |
+| Élément et sources | `queue show ID` |
 | Pourquoi dans ce canal | `why ID --channel CODE [--scope route\|auto\|digest\|instant\|relevance]` |
-| Créer un élément | `create --channel CODE --title TEXTE (--text TEXTE \| --text-file FICHIER) [--url URL]` |
-| Modifier un élément | `save ID --title TEXTE (--text TEXTE \| --text-file FICHIER) [--channel CODE]` |
+| Créer un élément | `create --channel CODE --title TEXT (--text TEXT \| --text-file FILE) [--url URL]` |
+| Modifier un élément | `save ID --title TEXT (--text TEXT \| --text-file FILE) [--channel CODE]` |
 | Ignorer, reporter, publier | `skip ID`, `defer ID [--minutes N]`, `publish ID` |
-| Paramètres XLSX | `settings status`, `settings download --out FICHIER`, `settings check FICHIER`, `settings probe [--hours N]`, `settings probe-status`, `settings apply [--without-probe] [--yes]`, `settings rollback [--yes]` |
+| Réglages XLSX | `settings status`, `settings download --out FILE`, `settings check FILE`, `settings probe [--hours N]`, `settings probe-status`, `settings apply [--without-probe] [--yes]`, `settings rollback [--yes]` |
 | Thèmes et mots | `themes list`, `themes test ...`, `themes save ...` |
 
-## Modifier les paramètres
-D'abord `settings check` (vérifie le fichier sans l'appliquer), puis `settings probe` et `settings probe-status` (« ce qui va changer »), puis `settings apply`. Sans `--yes`, la commande montre seulement ce qui serait appliqué. Le fichier vérifié exact est appliqué (par empreinte). Sans essai la commande refuse, sauf avec `--without-probe`. Annulation : `settings rollback --yes`.
+## Durée de validité de la clé
 
-La publication (`publish`) et les actions éditoriales ordinaires n'exigent pas de confirmation : à la discrétion et sous la responsabilité de l'exécutant ; une publication peut toujours être supprimée dans le canal.
+La clé est valable 30 jours après l'enregistrement ou le dernier renouvellement. `key status` affiche la date et les jours restants ; `key renew` renouvelle une clé encore valide. À partir de 3 jours avant la fin, chaque commande qui contacte le serveur ajoute un avertissement.
+
+```
+info-desktop-cli key status
+info-desktop-cli key renew
+```
+
+Une clé expirée ou révoquée ne peut pas être renouvelée (HTTP 401) : créez un nouveau fichier d'enregistrement sur le serveur et importez-le dans la fenêtre.
+
+## Modifier les réglages
+
+`settings check`, puis `settings probe` et `settings probe-status`, puis `settings apply`. Sans `--yes`, la commande montre seulement ; le fichier vérifié est appliqué tel quel. Annulation : `settings rollback --yes`. La publication ne demande pas de confirmation.
 
 ## Codes de sortie
-0 succès, 1 erreur de commande, 2 arguments incorrects, 3 pas de connexion ou de clé, 4 refus du serveur (pas de droits, conflit).
 
-## Pas encore fait
-Fonctionnement sur un serveur sans session graphique (reporté par le propriétaire). Vérifié sous Windows le 5 novembre 2026 avec un serveur réel (lecture) : `status`, `channels`, `queue list`, `why` via la fenêtre, `status` autonome et automatique. Non vérifié : commandes d'écriture, XLSX et thèmes, macOS et Linux.
+0 succès, 1 erreur de commande, 2 arguments incorrects, 3 pas de connexion ou de clé, 4 refus du serveur.
+
+## Ce qui a été vérifié
+
+Vérifié sous Windows avec un serveur réel : commandes de lecture, `create`, `save`, `defer`, `skip`, `publish`, `diagnostics`, `published`, `key status`, `key renew`. Non vérifié : `settings apply --yes`, `settings rollback --yes`, `themes save`, l'avertissement à 3 jours, macOS, Linux.

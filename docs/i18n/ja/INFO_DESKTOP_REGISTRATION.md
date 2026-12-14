@@ -1,13 +1,9 @@
 # デバイス登録
 
-**Identifier:** `info-desktop-registration/1`
+`info-desktop-registration/1`
 
-User flow: install Desktop → import registration file → activate device → work.
+Desktop をインストールし、登録ファイルを読み込み、端末を有効化して使います。ファイルにはサーバー、ポート、一回限りの ID とトークン、有効期限、公開 CA が含まれます。
 
-The registration file carries server/port, one-time registration id/token, expiry and the public INFO Desktop CA. After enrollment the server returns `device_id` and a high-entropy `device_secret`.
+登録後、サーバーは `device_id` と `device_secret` を返します。秘密は安全な保管庫にのみ保存し、サーバーはハッシュを保持します。
 
-The reusable secret is stored only in the OS secure credential store. The server stores only its hash. Credentials can be rotated and a single device can be revoked independently.
-
-Current scopes include read scopes plus `item.write`, `item.create` and `publish.write` where authorized.
-
-The public CA in the registration file is not a secret and is used only by INFO Desktop transport; it is not installed globally into the operating system.
+デバイスキーは30日有効です。`POST /api/info-desktop-registration/v1/rotate` で新しいキーを取得でき、古いキーは短時間（60分）有効です。期限切れや失効したキーは拒否されます（401）。

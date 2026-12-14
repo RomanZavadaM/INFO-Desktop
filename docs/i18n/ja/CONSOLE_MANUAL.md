@@ -1,44 +1,61 @@
-# INFO Desktop コンソールモード：簡易マニュアル
+# INFO Desktop コンソールモード：マニュアル
 
-状態：0.1.5 に含めてリリース済み。2 つのモード：開いているアプリウィンドウ経由と単独。
+状態：安定版 0.1.7。開いたウィンドウ経由と単独の二つのモードがあります。
 
 ## 概要
-`info-desktop-cli` プログラムはウィンドウと同じことを行います：キューの表示、ルートの説明、項目の作成と編集、公開、XLSX 設定の操作。デバイス鍵はウィンドウと同じ OS の安全なストアから取得され、出力されません。
+
+`info-desktop-cli` はキューの表示、ルートの説明、項目の作成・編集・公開、XLSX 設定とテーマの操作を行います。キーは同じ安全な保管庫から取得し、表示されません。
 
 ## モード
-- **開いているウィンドウ経由（共有接続）。** アプリウィンドウで「このウィンドウ経由でコンソールを動作させる」にチェックを入れます（既定はオフ）。ウィンドウが開いている間、コンソールはその接続を使用します：VPN と鍵は設定済みで、鍵は渡されません。入口はこのコンピューター内のみ（127.0.0.1）で、ユーザーの設定フォルダーに保存された一回限りのセッションパスワードで保護されます。ウィンドウはチェックボックスの横にコンソールの全操作を表示します。
-- **単独。** ウィンドウは不要：コンソールが接続プロファイルと OS ストアの鍵でサーバーに直接接続します。ウィンドウは接続のたびにプロファイル（アドレス、ポート、デバイス番号、サーバー証明書；鍵なし）を書き込みます。手動で設定することもできます（`profile set`）。
-- 選択：`--mode auto`（既定：ウィンドウが開いていて許可していればウィンドウ、そうでなければ単独）、`--mode app`（ウィンドウのみ）、`--mode alone`（単独のみ）。`--mode` なしで明示的な `--profile` を指定すると単独になります。
 
-## 初回起動
-1. いつも通りアプリウィンドウで接続します（Windows で当方のサーバーを使う場合は VPN をオンにしてください）。
-2. プロファイルはウィンドウが自分で書き込みます。手動が必要な場合のみ：`info-desktop-cli profile set --server アドレス --port ポート --device-id 番号 --ca-file ファイル`；ファイルには登録ファイルの `server_ca_der` の値が入っています。
-3. 接続を確認：`info-desktop-cli status`。
+- **開いたウィンドウ経由：**「このウィンドウ経由でコンソールを許可」にチェック。ローカル（127.0.0.1）と一回限りのパスワードで、キーは渡しません。
+- **単独：**ウィンドウが書き込んだ接続プロファイル（キーなし）と OS のキーを使います。
+- `--mode auto`（既定）、`--mode app`、`--mode alone`。`--mode` なしの `--profile` は単独です。
+
+## 初回実行
+
+1. アプリのウィンドウで接続します（当サーバーでは VPN が必要です）。
+2. プロファイルはウィンドウが書き込みます。手動の場合：`profile set --server ADDRESS --port PORT --device-id ID --ca-file FILE`。
+3. 確認：`info-desktop-cli status`。
 
 ## コマンド
-引数なしで `info-desktop-cli` を実行すると完全なヘルプが表示されます。
+
+引数なしで `info-desktop-cli` を実行すると全ヘルプが表示されます。
 
 | 作業 | コマンド |
 |---|---|
 | チャンネル一覧 | `channels` |
-| サーバーの診断レポート（読み取り専用、サーバーが作成している場合） | `diagnostics` |
-| エクスポートとの突き合わせ用に、チャンネルの公開済み行を表示（読み取り専用） | `published --channel КОД [--hours N]` |
-| キュー | `queue list [--limit N] [--cursor N] [--channel コード] [--bucket グループ]` |
-| 出典付きの項目 | `queue show ID` |
-| このチャンネルにある理由 | `why ID --channel コード [--scope route\|auto\|digest\|instant\|relevance]` |
-| 項目の作成 | `create --channel コード --title テキスト (--text テキスト \| --text-file ファイル) [--url URL]` |
-| 項目の編集 | `save ID --title テキスト (--text テキスト \| --text-file ファイル) [--channel コード]` |
-| スキップ、保留、公開 | `skip ID`、`defer ID [--minutes N]`、`publish ID` |
-| XLSX 設定 | `settings status`、`settings download --out ファイル`、`settings check ファイル`、`settings probe [--hours N]`、`settings probe-status`、`settings apply [--without-probe] [--yes]`、`settings rollback [--yes]` |
-| テーマと単語 | `themes list`、`themes test ...`、`themes save ...` |
+| サーバー診断レポート（読み取り専用） | `diagnostics` |
+| チャンネルの公開済み行（読み取り専用） | `published --channel CODE [--hours N]` |
+| キーの有効期限 | `key status`, `key renew` |
+| キュー | `queue list [--limit N] [--cursor N] [--channel CODE] [--bucket GROUP]` |
+| 項目と情報源 | `queue show ID` |
+| このチャンネルにある理由 | `why ID --channel CODE [--scope route\|auto\|digest\|instant\|relevance]` |
+| 項目の作成 | `create --channel CODE --title TEXT (--text TEXT \| --text-file FILE) [--url URL]` |
+| 項目の編集 | `save ID --title TEXT (--text TEXT \| --text-file FILE) [--channel CODE]` |
+| スキップ、延期、公開 | `skip ID`, `defer ID [--minutes N]`, `publish ID` |
+| XLSX 設定 | `settings status`, `settings download --out FILE`, `settings check FILE`, `settings probe [--hours N]`, `settings probe-status`, `settings apply [--without-probe] [--yes]`, `settings rollback [--yes]` |
+| テーマと語 | `themes list`, `themes test ...`, `themes save ...` |
+
+## デバイスキーの有効期限
+
+キーは登録または前回の更新から30日有効です。`key status` は期限と残り日数を表示し、`key renew` は有効なキーを更新します。終了の3日前から、サーバーに接続する各コマンドが警告を追加します。
+
+```
+info-desktop-cli key status
+info-desktop-cli key renew
+```
+
+期限切れや失効したキーは更新できません（HTTP 401）。サーバーで新しい登録ファイルを作成し、ウィンドウで読み込んでください。
 
 ## 設定の変更
-まず `settings check`（適用せずにファイルを検査）、次に `settings probe` と `settings probe-status`（「何が変わるか」）、最後に `settings apply`。`--yes` がなければコマンドは適用される内容を表示するだけです。検査したファイルとまったく同じものが適用されます（ダイジェストで確認）。試行なしでは `--without-probe` を付けない限り拒否します。ロールバック：`settings rollback --yes`。
 
-公開（`publish`）と通常の編集操作には確認は不要です：実行者の裁量と責任で行い、投稿はいつでもチャンネルで削除できます。
+`settings check`、次に `settings probe` と `settings probe-status`、その後 `settings apply`。`--yes` がなければ表示のみで、確認したファイルがそのまま適用されます。戻すには `settings rollback --yes`。公開に確認は不要です。
 
 ## 終了コード
-0 成功、1 コマンドエラー、2 引数の誤り、3 接続または鍵なし、4 サーバーが拒否（権限なし、競合）。
 
-## まだ行っていないこと
-グラフィカルセッションのないサーバーでの動作（所有者が保留）。2026 年 11 月 5 日に Windows で実サーバーを使って確認（読み取り）：`status`、`channels`、`queue list`、ウィンドウ経由の `why`、単独および自動の `status`。未確認：書き込みコマンド、XLSX とテーマ、macOS と Linux。
+0 成功、1 コマンドエラー、2 引数の誤り、3 接続またはキーなし、4 サーバーの拒否。
+
+## 確認済みの内容
+
+Windows で実サーバーを使って確認：読み取りコマンド、`create`、`save`、`defer`、`skip`、`publish`、`diagnostics`、`published`、`key status`、`key renew`。未確認：`settings apply --yes`、`settings rollback --yes`、`themes save`、3日前の警告そのもの、macOS、Linux。

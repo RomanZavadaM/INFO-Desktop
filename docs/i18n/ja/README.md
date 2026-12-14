@@ -12,3 +12,5 @@
 - [デバイス登録](INFO_DESKTOP_REGISTRATION.md)
 - [リリース一覧](RELEASE_INDEX.md)
 - [ロードマップ](ROADMAP.md)
+- [INFO Desktop コンソールモード：マニュアル](CONSOLE_MANUAL.md)
+- [v0.1.7](RELEASE_NOTES_0.1.7.md)

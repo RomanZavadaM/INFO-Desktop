@@ -1,13 +1,9 @@
 # Geräteregistrierung
 
-**Identifier:** `info-desktop-registration/1`
+`info-desktop-registration/1`
 
-User flow: install Desktop → import registration file → activate device → work.
+Desktop installieren, Registrierungsdatei importieren, Gerät aktivieren, arbeiten. Die Datei enthält Server, Port, einmalige ID und Token, Ablauf und die öffentliche INFO-Desktop-CA.
 
-The registration file carries server/port, one-time registration id/token, expiry and the public INFO Desktop CA. After enrollment the server returns `device_id` and a high-entropy `device_secret`.
+Nach der Anmeldung liefert der Server `device_id` und `device_secret`; das Geheimnis liegt nur im sicheren Systemspeicher, der Server speichert den Hash.
 
-The reusable secret is stored only in the OS secure credential store. The server stores only its hash. Credentials can be rotated and a single device can be revoked independently.
-
-Current scopes include read scopes plus `item.write`, `item.create` and `publish.write` where authorized.
-
-The public CA in the registration file is not a secret and is used only by INFO Desktop transport; it is not installed globally into the operating system.
+Der Geräteschlüssel gilt 30 Tage. `POST /api/info-desktop-registration/v1/rotate` liefert einen neuen; der alte gilt noch kurz (60 Minuten). Abgelaufene oder widerrufene Schlüssel werden abgelehnt (401).

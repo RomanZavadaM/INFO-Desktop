@@ -1,3 +1,7 @@
+## Контрольна точка — INFO Desktop v0.1.7, 14.12.2026
+- Зроблено: строк і поновлення ключа пристрою з консолі, `diagnostics`, `published`.
+- Далі: приймання вікна на Windows; перевірка macOS і Linux; підпис і нотаризація (чекає рішення власника); сповіщення про строк ключа у вікні - за потреби.
+
 ## Контрольна точка — INFO Desktop v0.1.4, 24.10.2026
 - Ціль релізу: stable v0.1.4, окремий GitHub Release з 8 пакетами Windows/Linux/macOS та 4 SHA256.
 - Візуальний редактор PR #12, Windows console fix PR #13, timestamp XLSX export PR #15.

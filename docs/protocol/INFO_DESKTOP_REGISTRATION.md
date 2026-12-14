@@ -28,7 +28,7 @@
 Поточна схема підтримує окремі права читання та редакторські scopes, включно з `queue.read`, `item.read`, `media.preview`, `item.write`, `item.create`, `publish.write`.
 
 ## Rotation / revoke
-Сервер може ротувати credential з коротким grace period і відкликати один конкретний device без впливу на інші.
+Ключ пристрою в INFO діє 30 днів. `POST /api/info-desktop-registration/v1/rotate` `{device_id, device_secret}` повертає новий ключ і `credential_expires_at`; старий діє ще коротко (зараз 60 хвилин). Прострочений або відкликаний ключ відхиляється (401), тоді потрібна нова реєстрація. Відкликання одного пристрою не впливає на інші. Докладніше: [строк і поновлення ключа](../architecture/CREDENTIAL_ROTATION.md).
 
 ## TLS trust
 Registration містить публічний CA, а не production secret. Native client використовує цей CA тільки для INFO transport і не встановлює його глобально в ОС.

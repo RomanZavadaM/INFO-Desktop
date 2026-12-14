@@ -1,11 +1,12 @@
 # INFO Desktop
 
-**INFO Desktop 0.1.6 안정판 — Windows / Linux / macOS:** [다운로드](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.6). 신규: 최초 설정 양식. 이전 안정판: [0.1.5](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.5).
+**INFO Desktop 0.1.7 — Windows / Linux / macOS:** [다운로드](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.7). 0.1.7의 새 기능: 콘솔에서 장치 키 경고와 갱신(`key status`, `key renew`), 읽기 전용 `diagnostics`와 `published`.
 
 ## 기능
 
 - `info-desktop-protocol/1`로 실제 INFO 서버에 연결, 기기 1회 등록;
 - 기기 비밀 값은 운영체제의 보안 저장소에만 보관;
+- 장치 키는 30일 유효합니다. 창이 갱신하고, 콘솔은 3일 전에 경고하며 `key renew`로 갱신합니다.
 - 채널, 전체 대기열, 항목 상세, 출처, 번역, 캐시된 미디어;
 - 제목·본문·채널 편집; 저장, 건너뛰기, 보류, 게시;
 - 수동 항목 생성, Telegram 스타일 미리보기;
@@ -49,6 +50,6 @@ npm run tauri build
 
 ## 릴리스 상태
 
-현재 안정판은 **v0.1.6**입니다. Windows, Linux, macOS 패키지는 GitHub Releases에 게시되어 있습니다.
+현재 안정판은 **v0.1.7**입니다. Windows, Linux, macOS 패키지는 GitHub Releases에 게시되어 있습니다.
 
 **Copyright © 2026 Roman Zavada (Роман Завада). All rights reserved. Proprietary software.**

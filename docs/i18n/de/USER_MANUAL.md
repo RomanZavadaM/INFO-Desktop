@@ -1,30 +1,47 @@
 # INFO Desktop — Benutzerhandbuch
 
-1. Install INFO Desktop.
-2. Select the interface language.
-3. Import the administrator-provided registration file.
-4. Activate the device once; the reusable secret is stored in the OS secure credential store.
-5. Connect to the INFO server.
-6. Select a channel and item from the editorial queue.
-7. Review sources/media, edit title/text/channel and save.
-8. Use skip/defer/create/publish only when the server grants the required scopes.
+Aktuelle stabile Version: **0.1.7**. [Herunterladen](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.7)
 
-Manual create sends title, text, channel and optional source URL to the server and places the result into the normal editorial queue.
+## Zwei verschiedene Dinge
 
-Desktop hat keinen direkten SQLite-Zugriff, verwendet SSH nicht als Anwendungsprotokoll, speichert wiederverwendbare Geräteschlüssel nur im sicheren OS-Speicher und nutzt serverseitige Scopes.
+- **Manuelle Aktionen** (speichern, überspringen, verschieben, erstellen, veröffentlichen) gehen direkt an den Server und werden nicht in XLSX geschrieben.
+- **XLSX-Einstellungen und Themen** ändern die automatischen Regeln der Live-Kanäle.
 
-Die Produktionsabnahme am 20.10.2026 mit INFO 20261020-2040 bestätigte die manuelle Erstellung vollständig. Kein öffentlicher Telegram-SEND wurde ausgeführt.
+## Verbinden
 
-## Servereinstellungen (XLSX)
-Die Schaltfläche „Einstellungen“ in der Kopfzeile: „Aktuelle Einstellungen herunterladen“ speichert die XLSX-Datei; die bearbeitete Datei wählen Sie mit „XLSX-Datei wählen“ - der Server prüft sie nur und zeigt eine Zusammenfassung; „Geprüfte Datei anwenden“ wendet sie nach Bestätigung an; „Letzte Anwendung zurücknehmen“ stellt den vorherigen Zustand wieder her. Erfordert die Scopes `settings.read` und `settings.write` (bei der Registrierung vergeben). Die Probe „Was ändert sich in 48 Stunden“ läuft vorerst auf dem Server mit `info xlsx try-pending`.
-
-### Probe und Themen
-„Probe: was ändert sich in 48 Std.“ startet eine Berechnung auf dem Server (einige Minuten) und zeigt einen Bericht je Kanal. Tab „Themen“: Thema wählen, Wörter bearbeiten (`Wort*` - Wortanfang, `Wort!` - genau diese Form), an einer Beispielüberschrift prüfen und speichern; Zurücknehmen unter „Einstellungen“.
-
-## Konsolenmodus
-
-Der Konsolenmodus (`info-desktop-cli`) macht dasselbe wie das Fenster: Warteschlange, Routenerklärungen, Erstellen und Bearbeiten von Einträgen, Veröffentlichen, XLSX-Einstellungen und Themen. Er arbeitet über das geöffnete Fenster (Kontrollkästchen „Konsole über dieses Fenster arbeiten lassen“) oder eigenständig. Vollständige Anleitung: [CONSOLE_MANUAL](CONSOLE_MANUAL.md).
+1. INFO Desktop installieren und die Oberflächensprache wählen.
+2. Die vom Administrator ausgestellte Registrierungsdatei importieren.
+3. Das Gerät wird einmal aktiviert; der Schlüssel liegt im sicheren Speicher des Betriebssystems.
+4. **Verbinden** drücken.
 
 ## Gültigkeit des Geräteschlüssels
 
-Der Schlüssel gilt 30 Tage. Das Fenster erneuert ihn beim Verbinden, wenn höchstens 7 Tage bleiben. Die Konsole warnt 3 Tage vorher: `key status` zeigt die Restzeit, `key renew` erneuert einen noch gültigen Schlüssel. Nach Ablauf (HTTP 401) eine neue Registrierungsdatei importieren.
+Der Schlüssel gilt 30 Tage. Das Fenster erneuert ihn beim Verbinden selbst, wenn höchstens 7 Tage bleiben; öffnen Sie die Anwendung daher mindestens alle drei Wochen. Bei «HTTP 401» ist er abgelaufen: neue Registrierungsdatei importieren. Die Konsole warnt 3 Tage vorher.
+
+## Arbeit mit der Warteschlange
+
+- links Kanäle, in der Mitte die Redaktionswarteschlange, rechts der Beitrag mit Quellen, Übersetzungen und Medien;
+- Titel, Text und Kanal ändern, dann **Speichern** oder speichern und zum nächsten;
+- **Überspringen**, **+1 Stunde**, **Erstellen** und **Veröffentlichen** nur mit Berechtigung des Servers.
+
+Der Editor zeigt formatierten Text; B, I, U, Zitat und Link wirken auf die Auswahl, «HTML-Code» öffnet den Quelltext. Einfügen erfolgt als reiner Text.
+
+## Ersteinrichtung
+
+Die Schaltfläche «Ersteinrichtung» funktioniert ohne Server und erzeugt `info-first-setup.xlsx` auf Ihrem Rechner; nichts wird gesendet. Datei auf den Server legen, mit Punkt 1 von `info menu` laden und danach löschen: sie enthält Zugangswerte.
+
+## Servereinstellungen (XLSX)
+
+Unter «Einstellungen»: aktuelle Datei laden, Kopie bearbeiten, prüfen, Probe «was ändert sich» ausführen, nach Bestätigung anwenden; «Zurücksetzen» stellt den vorherigen Stand her. Erfordert `settings.read` und `settings.write`.
+
+«Themen»: Thema wählen, Wörter bearbeiten (`wort*` — Wortanfang, `wort!` — genau diese Form), an einer Beispielüberschrift prüfen und speichern.
+
+Einstellungen und Themen ändern **Live**-Kanäle. Das Zurücksetzen entfernt veröffentlichte Beiträge nicht; immer zuerst die Probe ausführen.
+
+## Konsolenmodus
+
+`info-desktop-cli` tut dasselbe wie das Fenster, über das offene Fenster oder eigenständig. Anleitung: [CONSOLE_MANUAL](CONSOLE_MANUAL.md).
+
+## Sicherheit
+
+Registrierungsdatei und Geräteschlüssel nie weitergeben. Der Schlüssel liegt nur im sicheren Speicher des Systems.
