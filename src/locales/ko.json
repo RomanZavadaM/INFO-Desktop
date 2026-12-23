@@ -120,5 +120,20 @@
   "firstsetup.telegram": "채널 주소",
   "firstsetup.join": "독자용 링크",
   "firstsetup.required": "필수",
-  "firstsetup.example": "예시"
+  "firstsetup.example": "예시",
+  "outputs.open": "다른 플랫폼",
+  "outputs.title": "다른 플랫폼 상태",
+  "outputs.refresh": "새로 고침",
+  "outputs.none": "서버에 다른 플랫폼 데이터가 없습니다",
+  "outputs.stopped": "게시가 중지됨",
+  "outputs.error": "마지막 실행 오류",
+  "outputs.stale": "마지막 보고 후 경과(분)",
+  "outputs.checked": "기준 시각",
+  "outputs.channel": "채널",
+  "outputs.last": "마지막 게시",
+  "outputs.day": "최근 24시간",
+  "outputs.queued": "대기",
+  "outputs.selection": "마지막 선별",
+  "outputs.never": "아직 없음",
+  "outputs.invalid": "읽을 수 없는 상태 파일"
 }

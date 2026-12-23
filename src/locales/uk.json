@@ -120,5 +120,20 @@
   "firstsetup.telegram": "Адреса каналу",
   "firstsetup.join": "Посилання для читачів",
   "firstsetup.required": "обов'язкове",
-  "firstsetup.example": "Приклад"
+  "firstsetup.example": "Приклад",
+  "outputs.open": "Інші платформи",
+  "outputs.title": "Стан інших платформ",
+  "outputs.refresh": "Оновити",
+  "outputs.none": "Сервер не має даних про інші платформи",
+  "outputs.stopped": "Публікацію зупинено",
+  "outputs.error": "Помилка останнього запуску",
+  "outputs.stale": "Звіту не було вже, хв",
+  "outputs.checked": "Стан на",
+  "outputs.channel": "Канал",
+  "outputs.last": "Останній допис",
+  "outputs.day": "За 24 год",
+  "outputs.queued": "У черзі",
+  "outputs.selection": "Останній відбір",
+  "outputs.never": "ще не було",
+  "outputs.invalid": "Непридатних файлів стану"
 }

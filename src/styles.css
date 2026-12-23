@@ -64,3 +64,5 @@
 .first-setup .fs-bad input{border-color:#c0392b}
 .first-setup .fs-error{color:#c0392b;font-size:.9em}
 .first-setup .fs-channel{display:grid;gap:6px;max-width:720px;margin:12px 0;padding:10px;border:1px solid rgba(128,128,128,.35);border-radius:8px}
+.outputs-table{width:100%;border-collapse:collapse;margin:8px 0 20px;font-size:13px}
+.outputs-table th,.outputs-table td{text-align:left;padding:4px 8px;border-bottom:1px solid rgba(127,127,127,.25)}

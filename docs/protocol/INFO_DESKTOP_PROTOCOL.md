@@ -13,6 +13,7 @@
 - `GET /status`
 - `GET /channels`
 - `GET /diagnostics` - звіт діагностики, який готує сервер окремою службою (scope `queue.read`, лише читання); без звіту `available=false`
+- `GET /outputs` - стан служб сервера, що публікують на інші платформи (scope `queue.read`, лише читання): `outputs[]` (`platform`, `generated_at`, `age_minutes`, `stopped`, `error`, `selection_at`, `channels[]`: `code`, `title`, `last_sent_at`, `sent_24h`, `queued`) та `invalid`. Клієнт показує розділ лише коли `handshake` містить `outputs.read`. Назви платформ і каналів дає сервер.
 - `GET /published?channel=&hours=&limit=&offset=` - опубліковані рядки черги каналу за останні години (scope `queue.read`, лише читання): номер повідомлення Telegram, стан, час, заголовок і текст допису; для звірки з експортом каналу
 - `GET /queue`
 - `GET /queue/{id}`
