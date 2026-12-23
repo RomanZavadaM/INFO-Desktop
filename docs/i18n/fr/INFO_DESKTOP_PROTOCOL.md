@@ -19,3 +19,7 @@ Credentials are device secrets and must not be committed to Git or packaged into
 - Paramètres XLSX (scopes `settings.read`, `settings.write`) : `GET /settings/status`, `GET /settings/xlsx`, `POST /settings/xlsx/check`, `POST /settings/xlsx/apply`, `POST /settings/xlsx/rollback` - export, vérification sans application, application avec annulation en une étape ; même format et mêmes règles que le bot Telegram et `info menu`.
 
 - Essai : `POST /settings/probe` (202), `GET /settings/probe` (état `none|queued|running|done|error` et texte du rapport). Thèmes : `GET /themes`, `POST /themes/test` `{words,text}`, `POST /themes/save` `{topic,words}` (l'état précédent est conservé pour l'annulation).
+
+- `GET /outputs` - état des services qui publient sur d’autres plateformes (scope `queue.read`, lecture seule).
+- `POST /outputs/render` `{item_id, draft_text?}` (scope `item.read`) - texte pour la plateforme à partir d’un élément : `{text, limit}` ; rien n’est enregistré.
+- `POST /outputs/publish` `{platform, id, channel, text, item_id?, title?}` (scope `publish.write`) - place une publication dans la file du service de la plateforme : `{ok, state}` ; répéter le même `id` n’ajoute rien. Disponible seulement si le handshake contient `outputs.publish` ; l’état Telegram de l’élément ne change pas.

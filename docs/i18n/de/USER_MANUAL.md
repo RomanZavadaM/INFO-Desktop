@@ -53,3 +53,6 @@ Wenn der Server auch auf anderen Plattformen veröffentlicht, erscheint oben die
 ## Sicherheit
 
 Registrierungsdatei und Geräteschlüssel nie weitergeben. Der Schlüssel liegt nur im sicheren Speicher des Systems.
+
+## Über das Programm
+Die kleine Schaltfläche ⓘ neben der Sprachwahl: Version, Kurzbeschreibung, Hilfe und Lizenz.

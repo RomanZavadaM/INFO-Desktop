@@ -53,3 +53,6 @@ Si el servidor también publica en otras plataformas, arriba aparece el botón *
 ## Seguridad
 
 No entregue a terceros el archivo de registro ni la clave. La clave solo está en el almacén seguro del sistema.
+
+## Acerca de
+El botón pequeño ⓘ junto al selector de idioma: versión, descripción breve, ayuda y licencia.

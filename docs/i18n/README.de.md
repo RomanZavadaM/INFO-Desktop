@@ -13,6 +13,8 @@
 - Einstellungen über Excel (XLSX): Export, Prüfung ohne Anwendung, Probe „Was ändert sich in 48 Std.“, bestätigte Anwendung, Rollback;
 - Themen: Schlüsselwörter bearbeiten und an einem Beispieltext prüfen;
 - **Formular für die Ersteinrichtung** (seit 0.1.6), Konsolenmodus, sieben Oberflächensprachen.
+- weitere Plattformen (seit 0.1.9): Registerkarten unter dem Editor mit eigenem Text und **zusätzlicher** Veröffentlichung (derzeit WhatsApp) sowie die Schaltfläche „Andere Plattformen“ mit dem Versandstatus; der Server braucht den passenden Dienst;
+- „Über das Programm“: Version, Hilfe, Lizenz.
 
 ## Formular für die Ersteinrichtung
 

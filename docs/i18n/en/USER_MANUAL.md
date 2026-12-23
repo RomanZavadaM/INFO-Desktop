@@ -53,3 +53,6 @@ If the server also publishes to other platforms, an **“Other platforms”** bu
 ## Security
 
 Never pass the registration file or the device key to others. The key is kept only in the OS secure store.
+
+## About
+The small ⓘ button next to the language selector: version, short description, help and license.

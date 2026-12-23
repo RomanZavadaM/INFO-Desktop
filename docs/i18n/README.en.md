@@ -13,6 +13,8 @@
 - settings through Excel (XLSX): export, check without applying, "what changes in 48 h" probe, confirmed apply, rollback;
 - topics: keyword editing and a check on sample text;
 - **first-setup form** (since 0.1.6), console mode, seven UI languages.
+- other platforms (since 0.1.9): tabs under the editor with their own text and an **additional** publication (currently WhatsApp), and an “Other platforms” button with the sending status; the server needs the matching service;
+- “About”: version, help, license.
 
 ## First-setup form
 

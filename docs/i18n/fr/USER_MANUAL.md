@@ -53,3 +53,6 @@ Si le serveur publie aussi sur d’autres plateformes, un bouton **« Autres pla
 ## Sécurité
 
 Ne transmettez jamais le fichier d'enregistrement ni la clé. La clé n'existe que dans le magasin sécurisé du système.
+
+## À propos
+Le petit bouton ⓘ à côté du choix de la langue : version, courte description, aide et licence.
