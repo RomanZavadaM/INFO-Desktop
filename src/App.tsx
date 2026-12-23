@@ -1,6 +1,6 @@
 import {useEffect,useMemo,useRef,useState} from "react";
 import {FirstSetupPanel} from "./FirstSetup";
-import {Channel,Handshake,InfoServerClient,ItemDetail,MediaDescriptor,ProbeStatus,QueueItem,SettingsStatus,Theme,Why} from "./protocol";
+import {Channel,Handshake,InfoServerClient,ItemDetail,MediaDescriptor,OutputsReport,ProbeStatus,QueueItem,SettingsStatus,Theme,Why} from "./protocol";
 import {defaultLanguage,Language,languages,translator} from "./i18n";
 import pkg from "../package.json";
 import {invoke} from "@tauri-apps/api/core";
@@ -172,6 +172,28 @@ function MediaPreview({media,client,t}:{media:MediaDescriptor;client:InfoServerC
  return <div className="media-card">{src?<img src={src} alt={t("item.media")}/>:<><strong>{media.kind??t("item.media")}</strong><span>{media.policy??""}</span>{error&&<small>{error}</small>}</>}</div>
 }
 
+function OutputsPanel({client,t,onError}:{client:InfoServerClient;t:(k:string)=>string;onError:(m:string)=>void}){
+ const[data,setData]=useState<OutputsReport|null>(null);const[busy,setBusy]=useState(false);
+ async function refresh(){setBusy(true);onError("");try{setData(await client.outputs())}catch(e){onError(e instanceof Error?e.message:String(e))}finally{setBusy(false)}}
+ useEffect(()=>{refresh()},[]);
+ const when=(v:string)=>v?new Date(v).toLocaleString():t("outputs.never");
+ return <section className="settings-panel">
+  <h2>{t("outputs.title")}</h2>
+  <div className="settings-actions"><button onClick={refresh} disabled={busy}>{t("outputs.refresh")}</button></div>
+  {data&&data.outputs.length===0&&<p>{t("outputs.none")}</p>}
+  {data?.outputs.map((o,i)=><div key={i}>
+   <h3>{o.platform}</h3>
+   {o.stopped&&<div className="warning-banner">{t("outputs.stopped")}: {o.stopped}</div>}
+   {o.error&&<div className="warning-banner">{t("outputs.error")}: {o.error}</div>}
+   {o.age_minutes>20&&<div className="warning-banner">{t("outputs.stale")}: {o.age_minutes}</div>}
+   <small>{t("outputs.checked")}: {when(o.generated_at)}</small>
+   <table className="outputs-table"><thead><tr><th>{t("outputs.channel")}</th><th>{t("outputs.last")}</th><th>{t("outputs.day")}</th><th>{t("outputs.queued")}</th></tr></thead>
+    <tbody>{o.channels.map(c=><tr key={c.code}><td>{c.title||c.code}</td><td>{when(c.last_sent_at)}</td><td>{c.sent_24h??"-"}</td><td>{c.queued??"-"}</td></tr>)}</tbody></table>
+  </div>)}
+  {!!data?.invalid&&<div className="warning-banner">{t("outputs.invalid")}: {data.invalid}</div>}
+ </section>
+}
+
 export function App(){
  const[language,setLanguage]=useState<Language>(defaultLanguage);const t=useMemo(()=>translator(language),[language]);
  const[server,setServer]=useState(()=>localStorage.getItem("info-desktop-server")??"");
@@ -182,7 +204,7 @@ export function App(){
  const[active,setActive]=useState("*");const[busy,setBusy]=useState(false);const[error,setError]=useState("");const[notice,setNotice]=useState("");const[registration,setRegistration]=useState<RegistrationSummary|null>(null);
  const[editTitle,setEditTitle]=useState("");const[editText,setEditText]=useState("");const[editChannel,setEditChannel]=useState("");
  const[creating,setCreating]=useState(false);const[newTitle,setNewTitle]=useState("");const[newText,setNewText]=useState("");const[newChannel,setNewChannel]=useState("");const[newUrl,setNewUrl]=useState("");
- const[why,setWhy]=useState<Why|null>(null);const[view,setView]=useState<"queue"|"settings"|"themes"|"firstsetup">("queue");
+ const[why,setWhy]=useState<Why|null>(null);const[view,setView]=useState<"queue"|"settings"|"themes"|"outputs"|"firstsetup">("queue");
  const[queueSearch,setQueueSearch]=useState("");const[queueBucket,setQueueBucket]=useState("*");
  const[consoleAllowed,setConsoleAllowed]=useState(()=>localStorage.getItem("info-desktop-console")==="1");const[consoleLast,setConsoleLast]=useState("");
  const client=useMemo(()=>new InfoServerClient(server.trim(),deviceId.trim(),serverCaDer),[server,deviceId,serverCaDer]);
@@ -238,6 +260,7 @@ export function App(){
    <button onClick={()=>setView(v=>v==="settings"?"queue":"settings")} disabled={!hello}>{view==="settings"?t("settings.back"):t("settings.open")}</button>
    <button onClick={()=>setView(v=>v==="firstsetup"?"queue":"firstsetup")}>{view==="firstsetup"?t("settings.back"):t("firstsetup.open")}</button>
    <button onClick={()=>setView(v=>v==="themes"?"queue":"themes")} disabled={!hello}>{view==="themes"?t("settings.back"):t("themes.open")}</button>
+   {hello?.capabilities?.includes("outputs.read")&&<button onClick={()=>setView(v=>v==="outputs"?"queue":"outputs")}>{view==="outputs"?t("settings.back"):t("outputs.open")}</button>}
    <label className="import-button">{t("registration.import")}<input className="file-input" type="file" accept=".registration,.info-registration,.txt,text/plain" onChange={e=>importRegistrationFile(e.target.files?.[0])}/></label>
    <input placeholder={t("server.address")} value={server} onChange={e=>setServer(e.target.value)}/><button onClick={connect} disabled={busy}>{busy?t("status.connecting"):t("server.connect")}</button></div>
    <select value={language} onChange={e=>lang(e.target.value as Language)}>{Object.entries(languages).map(([k,v])=><option key={k} value={k}>{v.label}</option>)}</select></header>
@@ -248,6 +271,7 @@ export function App(){
   {view==="settings"&&hello&&<SettingsPanel client={client} t={t} onError={setError}/>}
   {view==="firstsetup"&&<FirstSetupPanel t={t} onError={setError} onSaved={()=>setNotice(t("firstsetup.ready"))}/>}
   {view==="themes"&&hello&&<ThemesPanel client={client} t={t} onError={setError}/>}
+  {view==="outputs"&&hello&&<OutputsPanel client={client} t={t} onError={setError}/>}
   {view==="queue"&&<section className="workspace">
    <aside className="channels-pane"><h2>{t("channels.title")}</h2><button className={active==="*"?"channel active":"channel"} onClick={()=>setActive("*")}><span>{t("channels.all")}</span><strong>{queue.length}</strong></button>{channels.map(c=><button className={active===c.code?"channel active":"channel"} key={c.code} onClick={()=>setActive(c.code)}><span>{c.name}</span><strong>{channelCounts.get(c.code)??0}</strong></button>)}</aside>
    <section className="queue-pane"><div className="queue-heading"><h2>{t("queue.title")}</h2><span>{visible.length} / {queue.length}</span></div><div className="queue-tools"><input value={queueSearch} onChange={e=>setQueueSearch(e.target.value)} placeholder={t("queue.search_placeholder")} aria-label={t("queue.search")}/><select value={queueBucket} onChange={e=>setQueueBucket(e.target.value)} aria-label={t("queue.bucket")}><option value="*">{t("queue.bucket_all")}</option>{buckets.map(b=><option key={b} value={b}>{b}</option>)}</select><button type="button" onClick={refreshQueue} disabled={busy}>{t("queue.refresh")}</button></div><div className="queue-list">{visible.length?visible.map(i=><button key={String(i.id)} className={String(selected?.id)===String(i.id)?"queue-row selected":"queue-row"} onClick={()=>open(i)} disabled={busy}><span className="row-time">{fmt(i.first_published_at??i.created_at)}</span><span className="row-channel">{i.channel_name??i.channel}</span><span className="row-title">{i.title}</span><span className="row-meta">{i.bucket??""}{typeof i.quality_score==="number"?` · ${i.quality_score.toFixed(1)}`:""}{i.media_count?` · 📎 ${i.media_count}`:""}</span></button>):<div className="empty">{t("queue.empty")}</div>}</div></section>

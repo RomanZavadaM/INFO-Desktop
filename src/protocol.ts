@@ -32,6 +32,9 @@ export interface SettingsCheck{ok:boolean;summary:string;pending_digest?:string}
 export interface ProbeStatus{state:"none"|"queued"|"running"|"done"|"error";id?:string;hours?:number;created?:string;finished?:string;text?:string;plan_digest?:string}
 export interface Theme{code:string;title:string;enabled:boolean;words:string[]}
 export interface ThemeTest{matched:string[];words:number}
+export interface OutputChannel{code:string;title:string;last_sent_at:string;sent_24h:number|null;queued:number|null}
+export interface OutputInfo{platform:string;generated_at:string;age_minutes:number;stopped:string;error:string;selection_at:string;channels:OutputChannel[]}
+export interface OutputsReport{outputs:OutputInfo[];invalid:number}
 export interface ItemDetail extends QueueItem{draft_text?:string;winner_channel?:string;eligible_channels?:string[];event?:{url?:string;first_source?:string;first_published_at?:string;topics?:string[];sources?:string[]};materials?:SourceMaterial[]}
 
 async function getJson<T>(url:string,deviceId:string,serverCaDer:string):Promise<T>{
@@ -90,6 +93,7 @@ export class InfoServerClient{
   settingsRollback(){return postJson<{ok:boolean}>(`${baseUrl(this.server)}/api/info-desktop/v1/settings/xlsx/rollback`,this.deviceId,this.serverCaDer,{})}
   settingsProbe(hours=48){return postJson<{ok:boolean;id:string}>(`${baseUrl(this.server)}/api/info-desktop/v1/settings/probe`,this.deviceId,this.serverCaDer,{hours})}
   settingsProbeStatus(){return getJson<ProbeStatus>(`${baseUrl(this.server)}/api/info-desktop/v1/settings/probe`,this.deviceId,this.serverCaDer)}
+  outputs(){return getJson<OutputsReport>(`${baseUrl(this.server)}/api/info-desktop/v1/outputs`,this.deviceId,this.serverCaDer)}
   themes(){return getJson<{themes:Theme[]}>(`${baseUrl(this.server)}/api/info-desktop/v1/themes`,this.deviceId,this.serverCaDer)}
   themesTest(words:string[],text:string){return postJson<ThemeTest>(`${baseUrl(this.server)}/api/info-desktop/v1/themes/test`,this.deviceId,this.serverCaDer,{words,text})}
   themesSave(topic:string,words:string[]){return postJson<{ok:boolean;topic:string;words:number}>(`${baseUrl(this.server)}/api/info-desktop/v1/themes/save`,this.deviceId,this.serverCaDer,{topic,words})}

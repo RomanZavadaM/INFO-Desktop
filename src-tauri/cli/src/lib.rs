@@ -33,6 +33,7 @@ pub const USAGE: &str = "INFO Desktop, консольний режим
   key status                         скільки ще діє ключ пристрою
   key renew                          поновити ключ, поки він чинний (за 3 дні до кінця консоль попереджає)
   diagnostics                        звіт діагностики, який підготував сервер (лише читання)
+  outputs                            стан інших платформ, якщо сервер його дає (лише читання)
   published --channel КОД [--hours N] [--limit N] [--offset N]
                                      опубліковані рядки каналу за останні години (за замовчуванням 72, до 720) для звірки з експортом; лише читання
 
@@ -79,6 +80,7 @@ pub enum Command {
     KeyStatus,
     KeyRenew,
     Diagnostics,
+    Outputs,
     Published { channel: String, hours: u32, limit: u32, offset: u32 },
     QueueList { limit: u32, cursor: u32, channel: String, bucket: String },
     QueueShow { id: u64 },
@@ -224,6 +226,7 @@ pub fn parse_args(args: &[String]) -> Result<Cli, String> {
         "status" => Command::Status,
         "channels" => Command::Channels,
         "diagnostics" => Command::Diagnostics,
+        "outputs" => Command::Outputs,
         "published" => {
             let channel = code_value(&need(take_opt(&mut rest, "--channel")?, "--channel")?, "--channel")?;
             let hours = number(take_opt(&mut rest, "--hours")?, "--hours", 72, 1, 720)?;
@@ -346,6 +349,7 @@ pub fn build_request(command: &Command, read: &dyn Fn(&str) -> Result<String, St
         Command::Status => Ok(Some(Req::Get("/status".to_string()))),
         Command::Channels => Ok(Some(Req::Get("/channels".to_string()))),
         Command::Diagnostics => Ok(Some(Req::Get("/diagnostics".to_string()))),
+        Command::Outputs => Ok(Some(Req::Get("/outputs".to_string()))),
         Command::Published { channel, hours, limit, offset } => Ok(Some(Req::Get(format!(
             "/published?channel={channel}&hours={hours}&limit={limit}&offset={offset}"
         )))),
@@ -888,6 +892,7 @@ mod tests {
         assert_eq!(req(&["why", "3", "--channel", "usa", "--scope", "auto"]), Req::Get("/queue/3/why?channel=usa&scope=auto".into()));
         assert_eq!(req(&["settings", "status"]), Req::Get("/settings/status".into()));
         assert_eq!(req(&["diagnostics"]), Req::Get("/diagnostics".into()));
+        assert_eq!(req(&["outputs"]), Req::Get("/outputs".into()));
         assert_eq!(
             req(&["published", "--channel", "war"]),
             Req::Get("/published?channel=war&hours=72&limit=500&offset=0".into())

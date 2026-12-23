@@ -120,5 +120,19 @@
   "firstsetup.telegram": "Channel address",
   "firstsetup.join": "Reader link",
   "firstsetup.required": "required",
-  "firstsetup.example": "Example"
+  "firstsetup.example": "Example",
+  "outputs.open": "Other platforms",
+  "outputs.title": "Status of other platforms",
+  "outputs.refresh": "Refresh",
+  "outputs.none": "The server has no data about other platforms",
+  "outputs.stopped": "Publishing is stopped",
+  "outputs.error": "Last run error",
+  "outputs.stale": "Minutes since the last report",
+  "outputs.checked": "Status as of",
+  "outputs.channel": "Channel",
+  "outputs.last": "Last post",
+  "outputs.day": "Last 24 h",
+  "outputs.queued": "Queued",
+  "outputs.never": "none yet",
+  "outputs.invalid": "Unreadable status files"
 }

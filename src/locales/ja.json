@@ -120,5 +120,19 @@
   "firstsetup.telegram": "チャンネルのアドレス",
   "firstsetup.join": "読者向けリンク",
   "firstsetup.required": "必須",
-  "firstsetup.example": "例"
+  "firstsetup.example": "例",
+  "outputs.open": "他のプラットフォーム",
+  "outputs.title": "他のプラットフォームの状態",
+  "outputs.refresh": "更新",
+  "outputs.none": "サーバーに他のプラットフォームのデータがありません",
+  "outputs.stopped": "公開が停止しています",
+  "outputs.error": "前回の実行エラー",
+  "outputs.stale": "最後の報告からの経過（分）",
+  "outputs.checked": "確認時刻",
+  "outputs.channel": "チャンネル",
+  "outputs.last": "最後の投稿",
+  "outputs.day": "過去24時間",
+  "outputs.queued": "待機中",
+  "outputs.never": "まだありません",
+  "outputs.invalid": "読み取れない状態ファイル"
 }

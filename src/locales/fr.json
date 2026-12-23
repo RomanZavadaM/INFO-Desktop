@@ -120,5 +120,19 @@
   "firstsetup.telegram": "Adresse du canal",
   "firstsetup.join": "Lien pour les lecteurs",
   "firstsetup.required": "obligatoire",
-  "firstsetup.example": "Exemple"
+  "firstsetup.example": "Exemple",
+  "outputs.open": "Autres plateformes",
+  "outputs.title": "État des autres plateformes",
+  "outputs.refresh": "Actualiser",
+  "outputs.none": "Le serveur n'a aucune donnée sur d'autres plateformes",
+  "outputs.stopped": "La publication est arrêtée",
+  "outputs.error": "Erreur de la dernière exécution",
+  "outputs.stale": "Minutes depuis le dernier rapport",
+  "outputs.checked": "État au",
+  "outputs.channel": "Canal",
+  "outputs.last": "Dernière publication",
+  "outputs.day": "Dernières 24 h",
+  "outputs.queued": "En attente",
+  "outputs.never": "aucune pour l'instant",
+  "outputs.invalid": "Fichiers d'état illisibles"
 }
