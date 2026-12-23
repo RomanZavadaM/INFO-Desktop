@@ -1,5 +1,6 @@
 import {useEffect,useMemo,useRef,useState} from "react";
 import {FirstSetupPanel} from "./FirstSetup";
+import {AboutPanel} from "./AboutPanel";
 import {OutputInfo,Channel,Handshake,InfoServerClient,ItemDetail,MediaDescriptor,OutputsReport,ProbeStatus,QueueItem,SettingsStatus,Theme,Why} from "./protocol";
 import {PlatformComposer,PlatformDraft,emptyDraft} from "./PlatformComposer";
 import {defaultLanguage,Language,languages,translator} from "./i18n";
@@ -213,7 +214,7 @@ export function App(){
  const[editTitle,setEditTitle]=useState("");const[editText,setEditText]=useState("");const[editChannel,setEditChannel]=useState("");
  const[creating,setCreating]=useState(false);const[newTitle,setNewTitle]=useState("");const[newText,setNewText]=useState("");const[newChannel,setNewChannel]=useState("");const[newUrl,setNewUrl]=useState("");
  const[why,setWhy]=useState<Why|null>(null);
- const[platforms,setPlatforms]=useState<OutputInfo[]>([]);const[tab,setTab]=useState("");const[drafts,setDrafts]=useState<Record<string,PlatformDraft>>({});const[view,setView]=useState<"queue"|"settings"|"themes"|"outputs"|"firstsetup">("queue");
+ const[platforms,setPlatforms]=useState<OutputInfo[]>([]);const[tab,setTab]=useState("");const[drafts,setDrafts]=useState<Record<string,PlatformDraft>>({});const[view,setView]=useState<"queue"|"settings"|"themes"|"outputs"|"firstsetup"|"about">("queue");
  const[queueSearch,setQueueSearch]=useState("");const[queueBucket,setQueueBucket]=useState("*");
  const[consoleAllowed,setConsoleAllowed]=useState(()=>localStorage.getItem("info-desktop-console")==="1");const[consoleLast,setConsoleLast]=useState("");
  const client=useMemo(()=>new InfoServerClient(server.trim(),deviceId.trim(),serverCaDer),[server,deviceId,serverCaDer]);
@@ -273,6 +274,7 @@ export function App(){
    <button className="new-button" onClick={()=>setCreating(v=>!v)}>+ {t("create.new")}</button>
    <button onClick={()=>setView(v=>v==="settings"?"queue":"settings")} disabled={!hello}>{view==="settings"?t("settings.back"):t("settings.open")}</button>
    <button onClick={()=>setView(v=>v==="firstsetup"?"queue":"firstsetup")}>{view==="firstsetup"?t("settings.back"):t("firstsetup.open")}</button>
+   <button onClick={()=>setView(v=>v==="about"?"queue":"about")}>{view==="about"?t("settings.back"):t("about.open")}</button>
    <button onClick={()=>setView(v=>v==="themes"?"queue":"themes")} disabled={!hello}>{view==="themes"?t("settings.back"):t("themes.open")}</button>
    {hello?.capabilities?.includes("outputs.read")&&<button onClick={()=>setView(v=>v==="outputs"?"queue":"outputs")}>{view==="outputs"?t("settings.back"):t("outputs.open")}</button>}
    <label className="import-button">{t("registration.import")}<input className="file-input" type="file" accept=".registration,.info-registration,.txt,text/plain" onChange={e=>importRegistrationFile(e.target.files?.[0])}/></label>
@@ -283,6 +285,7 @@ export function App(){
   {notice&&<div className="notice-banner">{notice}</div>}{error&&<div className="error-banner">{error}</div>}
   {creating&&<section className="create-panel"><h2>{t("create.new")}</h2><input placeholder={t("create.title")} value={newTitle} onChange={e=>setNewTitle(e.target.value)}/><select value={newChannel} onChange={e=>setNewChannel(e.target.value)}>{channels.map(c=><option key={c.code} value={c.code}>{c.name}</option>)}</select><input placeholder={t("create.source_url")} value={newUrl} onChange={e=>setNewUrl(e.target.value)}/><textarea placeholder={t("create.text")} value={newText} onChange={e=>setNewText(e.target.value)}/><div className="actions"><button onClick={createNew} disabled={busy}>{t("create.submit")}</button><button className="ghost" onClick={()=>setCreating(false)}>{t("action.cancel")}</button></div></section>}
   {view==="settings"&&hello&&<SettingsPanel client={client} t={t} onError={setError}/>}
+  {view==="about"&&<AboutPanel hello={hello} t={t}/>}
   {view==="firstsetup"&&<FirstSetupPanel t={t} onError={setError} onSaved={()=>setNotice(t("firstsetup.ready"))}/>}
   {view==="themes"&&hello&&<ThemesPanel client={client} t={t} onError={setError}/>}
   {view==="outputs"&&hello&&<OutputsPanel client={client} t={t} onError={setError}/>}
