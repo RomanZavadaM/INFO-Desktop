@@ -20,13 +20,16 @@ export function PlatformComposer({client,platform,itemId,title,html,draft,onDraf
  useEffect(()=>{if(!draft.text&&!draft.edited)void fromEditor()},[platform.key,itemId]);
  // доки служба не відповіла, перепитуємо її стан
  const waiting=Boolean(draft.jobId)&&(!job||job.state==="queued");
- useEffect(()=>{if(!waiting)return;const id=window.setInterval(()=>{void onRefresh()},5000);const stop=window.setTimeout(()=>window.clearInterval(id),90000);return()=>{window.clearInterval(id);window.clearTimeout(stop)}},[waiting,draft.jobId]);
+ useEffect(()=>{if(!waiting)return;const id=window.setInterval(()=>{void onRefresh()},10000);const stop=window.setTimeout(()=>window.clearInterval(id),420000);return()=>{window.clearInterval(id);window.clearTimeout(stop)}},[waiting,draft.jobId]);
  async function publish(){
   const channel=platform.channels.find(c=>c.code===draft.channel);
   if(!channel||!window.confirm(`${t("post.confirm")} ${platform.platform} → ${channel.title||channel.code}`))return;
-  // той самий текст у той самий канал має той самий номер: повторне натискання не дасть другого допису
+  // той самий текст у той самий канал має той самий номер: повторне натискання не дасть другого допису.
+  // Новий номер - лише після відмови або коли людина перевірила канал і допису там немає.
+  if(job?.state==="unknown"&&!window.confirm(t("post.confirm_unknown")))return;
+  const retry=job?.state==="failed"||job?.state==="unknown";
   const key=`${draft.channel}\n${draft.text}`;
-  const id=draft.sentKey===key&&draft.jobId?draft.jobId:newJobId();
+  const id=!retry&&draft.sentKey===key&&draft.jobId?draft.jobId:newJobId();
   onDraft({jobId:id,sentKey:key});
   setBusy(true);setProblem("");
   try{await client.publishOutput({platform:platform.key,id,channel:draft.channel,text:draft.text,item_id:Number(itemId),title});onDraft({edited:false});await onRefresh()}

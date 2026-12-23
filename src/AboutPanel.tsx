@@ -16,7 +16,7 @@ export function AboutPanel({hello,t}:{hello:Handshake|null;t:(k:string)=>string}
   <p className="selectable">{REPOSITORY}</p>
   <p>{hello?`${t("about.server")}: ${[hello.instance_name??hello.server_name,hello.server_version,hello.protocol].filter(Boolean).join(" · ")}`:t("about.offline")}</p>
   <h3>{t("about.help")}</h3>
-  {HELP.map(k=><details key={k}><summary>{t(`help.${k}.title`)}</summary><p>{t(`help.${k}.text`)}</p></details>)}
+  {HELP.map(k=><details key={k}><summary>{t(`help.${k}.title`)}</summary><p>{t(`help.${k}.text`).replace(/\{([a-z_.]+)\}/g,(_,label)=>t(label))}</p></details>)}
   <h3>{t("about.license")}</h3>
   <p>{t("about.license_note")}</p>
   <details><summary>LICENSE.md</summary><pre>{license}</pre></details>
