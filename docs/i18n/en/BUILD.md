@@ -1,6 +1,6 @@
 # INFO Desktop — Build and platforms
 
-Current stable version: **0.1.7**.
+Current stable version: **0.1.8**.
 
 Targets: Windows 10/11 x64, macOS arm64 and x86_64, Linux x64.
 

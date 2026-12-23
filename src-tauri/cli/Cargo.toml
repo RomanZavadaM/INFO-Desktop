@@ -1,6 +1,6 @@
 [package]
 name="info-desktop-cli"
-version="0.1.7"
+version="0.1.8"
 description="INFO Desktop console mode"
 authors=["Roman Zavada"]
 edition="2021"

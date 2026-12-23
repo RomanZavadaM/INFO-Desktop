@@ -13,4 +13,5 @@
 - [Release-Index](RELEASE_INDEX.md)
 - [Roadmap](ROADMAP.md)
 - [INFO Desktop Konsolenmodus: Anleitung](CONSOLE_MANUAL.md)
+- [v0.1.8](RELEASE_NOTES_0.1.8.md)
 - [v0.1.7](RELEASE_NOTES_0.1.7.md)

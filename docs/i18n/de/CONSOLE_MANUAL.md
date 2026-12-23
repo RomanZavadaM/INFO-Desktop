@@ -1,6 +1,6 @@
 # INFO Desktop Konsolenmodus: Anleitung
 
-Stand: stabile Version 0.1.7. Zwei Modi: über das offene Fenster und eigenständig.
+Stand: stabile Version 0.1.8. Zwei Modi: über das offene Fenster und eigenständig.
 
 ## Was es ist
 
@@ -26,6 +26,7 @@ Stand: stabile Version 0.1.7. Zwei Modi: über das offene Fenster und eigenstän
 |---|---|
 | Kanäle auflisten | `channels` |
 | Diagnosebericht des Servers (nur Lesen) | `diagnostics` |
+| Status weiterer Plattformen (nur Lesen; wenn der Server ihn liefert) | `outputs` |
 | Veröffentlichte Zeilen eines Kanals (nur Lesen) | `published --channel CODE [--hours N]` |
 | Gültigkeit des Schlüssels | `key status`, `key renew` |
 | Warteschlange | `queue list [--limit N] [--cursor N] [--channel CODE] [--bucket GROUP]` |

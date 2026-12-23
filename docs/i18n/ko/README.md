@@ -13,4 +13,5 @@
 - [릴리스 인덱스](RELEASE_INDEX.md)
 - [로드맵](ROADMAP.md)
 - [INFO Desktop 콘솔 모드: 설명서](CONSOLE_MANUAL.md)
+- [v0.1.8](RELEASE_NOTES_0.1.8.md)
 - [v0.1.7](RELEASE_NOTES_0.1.7.md)

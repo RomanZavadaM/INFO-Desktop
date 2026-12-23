@@ -1,9 +1,12 @@
 # INFO Desktop — індекс релізів
 
-## Поточний stable — 14.12.2026
+## Поточний stable — 23.12.2026
+**[v0.1.8](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.8)** — панель «Інші платформи» й консольна команда `outputs` (лише читання). Примітки: `RELEASE_NOTES_0.1.8.md`.
+
+## Попередній stable — 14.12.2026
 **[v0.1.7](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.7)** — строк ключа пристрою (`key status`, `key renew`, попередження за 3 дні), читання `diagnostics` і `published`. Примітки: `RELEASE_NOTES_0.1.7.md`.
 
-## Попередній stable — 16.11.2026
+## Раніше — v0.1.6, 16.11.2026
 **[v0.1.6](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.6)** — опубліковано 16.11.2026, позначено «Latest», Release Actions **43863709274 — SUCCESS**. 12 пакетів і 4 файли SHA256. У складі: форма «Перше налаштування» (локально, без сервера). Примітки: `RELEASE_NOTES_0.1.6.md`. Не перевірено: відкриття створеного файла в Excel і завантаження його на сервері.
 
 ## Раніше — v0.1.5, 05.11.2026
