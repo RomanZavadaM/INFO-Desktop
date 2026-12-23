@@ -1,6 +1,6 @@
 # INFO Desktop
 
-**INFO Desktop 0.1.7 — Windows / Linux / macOS:** [Télécharger](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.7). Nouveautés 0.1.7 : avertissement et renouvellement de la clé depuis la console (`key status`, `key renew`), `diagnostics` et `published` en lecture seule.
+**INFO Desktop 0.1.8 — Windows / Linux / macOS:** [Télécharger](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.8). Nouveautés 0.1.8 : vue « Autres plateformes » et commande console `outputs` (lecture seule).
 
 ## Fonctionnalités
 
@@ -50,6 +50,6 @@ Voir [Compilation](../BUILD.md), [Manuel utilisateur](../guides/USER_MANUAL.md),
 
 ## État de la version
 
-La version stable actuelle est **v0.1.7**. Les paquets pour Windows, Linux et macOS sont publiés dans GitHub Releases.
+La version stable actuelle est **v0.1.8**. Les paquets pour Windows, Linux et macOS sont publiés dans GitHub Releases.
 
 **Copyright © 2026 Roman Zavada (Роман Завада). All rights reserved. Proprietary software.**

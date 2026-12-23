@@ -2,10 +2,11 @@
 
 ## Aktuelle stabile Version:
 
-[v0.1.7](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.7) — 14.12.2026. Neu in 0.1.7: Warnung und Erneuerung des Geräteschlüssels in der Konsole (`key status`, `key renew`), nur lesend `diagnostics` und `published`.
+[v0.1.8](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.8) — 23.12.2026. Neu in 0.1.8: Ansicht «Weitere Plattformen» und Konsolenbefehl `outputs` (nur Lesen).
 
 ## Frühere Versionen
 
+- [v0.1.7](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.7)
 - [v0.1.6](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.6)
 - [v0.1.5](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.5)
 - [v0.1.4](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.4)

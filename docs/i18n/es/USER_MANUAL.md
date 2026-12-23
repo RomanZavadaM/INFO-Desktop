@@ -1,6 +1,6 @@
 # INFO Desktop — Manual de usuario
 
-Versión estable actual: **0.1.7**. [Descargar](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.7)
+Versión estable actual: **0.1.8**. [Descargar](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.8)
 
 ## Dos cosas distintas
 
@@ -37,6 +37,10 @@ En «Ajustes»: descargue el archivo actual, edite una copia, compruébela, ejec
 «Temas»: elija un tema, edite palabras (`palabra*` — inicio de palabra, `palabra!` — esta forma exacta), compruebe con un titular y guarde.
 
 Ajustes y temas cambian canales **en producción**. Revertir no borra lo publicado; haga siempre la prueba antes.
+
+## Otras plataformas
+
+Si el servidor también publica en otras plataformas, arriba aparece el botón **«Otras plataformas»**. Para cada canal muestra la última publicación, la cantidad en las últimas 24 horas, la cola y si la publicación está detenida o la última ejecución falló. Solo consulta: desde aquí no se publica nada. Consola: `outputs`.
 
 ## Modo consola
 

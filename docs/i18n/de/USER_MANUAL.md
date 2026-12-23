@@ -1,6 +1,6 @@
 # INFO Desktop — Benutzerhandbuch
 
-Aktuelle stabile Version: **0.1.7**. [Herunterladen](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.7)
+Aktuelle stabile Version: **0.1.8**. [Herunterladen](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.8)
 
 ## Zwei verschiedene Dinge
 
@@ -37,6 +37,10 @@ Unter «Einstellungen»: aktuelle Datei laden, Kopie bearbeiten, prüfen, Probe 
 «Themen»: Thema wählen, Wörter bearbeiten (`wort*` — Wortanfang, `wort!` — genau diese Form), an einer Beispielüberschrift prüfen und speichern.
 
 Einstellungen und Themen ändern **Live**-Kanäle. Das Zurücksetzen entfernt veröffentlichte Beiträge nicht; immer zuerst die Probe ausführen.
+
+## Weitere Plattformen
+
+Wenn der Server auch auf anderen Plattformen veröffentlicht, erscheint oben die Schaltfläche **«Weitere Plattformen»**. Pro Kanal sieht man den letzten Beitrag, die Anzahl der letzten 24 Stunden, die Warteschlange sowie einen Stopp oder Fehler des letzten Laufs. Nur Ansicht: von hier aus wird nichts veröffentlicht. Konsole: `outputs`.
 
 ## Konsolenmodus
 

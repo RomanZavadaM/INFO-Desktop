@@ -13,4 +13,5 @@
 - [Index des versions](RELEASE_INDEX.md)
 - [Feuille de route](ROADMAP.md)
 - [Mode console d'INFO Desktop : manuel](CONSOLE_MANUAL.md)
+- [v0.1.8](RELEASE_NOTES_0.1.8.md)
 - [v0.1.7](RELEASE_NOTES_0.1.7.md)

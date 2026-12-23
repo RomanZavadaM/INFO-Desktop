@@ -1,6 +1,6 @@
 # INFO Desktop — Manuel utilisateur
 
-Version stable actuelle : **0.1.7**. [Télécharger](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.7)
+Version stable actuelle : **0.1.8**. [Télécharger](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.8)
 
 ## Deux choses différentes
 
@@ -37,6 +37,10 @@ Dans « Réglages » : téléchargez le fichier actuel, modifiez une copie, vér
 « Thèmes » : choisissez un thème, modifiez les mots (`mot*` — début de mot, `mot!` — exactement cette forme), testez sur un titre et enregistrez.
 
 Réglages et thèmes modifient des canaux **en service**. L'annulation ne supprime pas les publications ; faites toujours l'essai avant.
+
+## Autres plateformes
+
+Si le serveur publie aussi sur d’autres plateformes, un bouton **« Autres plateformes »** apparaît en haut. Pour chaque canal : dernière publication, nombre sur 24 heures, file d’attente, arrêt ou erreur de la dernière exécution. Consultation seule : rien n’est publié d’ici. Console : `outputs`.
 
 ## Mode console
 

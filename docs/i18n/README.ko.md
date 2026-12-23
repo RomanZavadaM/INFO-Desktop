@@ -1,6 +1,6 @@
 # INFO Desktop
 
-**INFO Desktop 0.1.7 — Windows / Linux / macOS:** [다운로드](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.7). 0.1.7의 새 기능: 콘솔에서 장치 키 경고와 갱신(`key status`, `key renew`), 읽기 전용 `diagnostics`와 `published`.
+**INFO Desktop 0.1.8 — Windows / Linux / macOS:** [다운로드](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.8). 0.1.8의 새 기능: «다른 플랫폼» 화면과 콘솔 명령 `outputs`(읽기 전용).
 
 ## 기능
 
@@ -50,6 +50,6 @@ npm run tauri build
 
 ## 릴리스 상태
 
-현재 안정판은 **v0.1.7**입니다. Windows, Linux, macOS 패키지는 GitHub Releases에 게시되어 있습니다.
+현재 안정판은 **v0.1.8**입니다. Windows, Linux, macOS 패키지는 GitHub Releases에 게시되어 있습니다.
 
 **Copyright © 2026 Roman Zavada (Роман Завада). All rights reserved. Proprietary software.**

@@ -1,6 +1,6 @@
 # INFO Desktop — User manual
 
-Current stable version: **0.1.7**. [Download](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.7)
+Current stable version: **0.1.8**. [Download](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.8)
 
 ## Two different things
 
@@ -37,6 +37,10 @@ In «Settings»: download the current file, edit a copy, check it, run the «wha
 «Topics»: choose a topic, edit words (`word*` — beginning of a word, `word!` — exactly this form), check on a sample headline and save.
 
 Settings and topics change **live** channels. Rollback does not remove published posts; always run the probe first.
+
+## Other platforms
+
+If the server also publishes to other platforms, an **“Other platforms”** button appears at the top. For each channel it shows the last post, the number in the last 24 hours, the queue, and whether publishing is stopped or the last run failed. View only: nothing is published from here. Console: `outputs`.
 
 ## Console mode
 
