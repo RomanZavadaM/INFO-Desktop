@@ -13,6 +13,7 @@
 - [Release index](RELEASE_INDEX.md)
 - [Roadmap](ROADMAP.md)
 - [INFO Desktop console mode: manual](CONSOLE_MANUAL.md)
+- [v0.1.10](RELEASE_NOTES_0.1.10.md)
 - [v0.1.9](RELEASE_NOTES_0.1.9.md)
 - [v0.1.8](RELEASE_NOTES_0.1.8.md)
 - [v0.1.7](RELEASE_NOTES_0.1.7.md)

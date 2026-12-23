@@ -1,9 +1,12 @@
 # INFO Desktop — індекс релізів
 
 ## Поточний stable — 23.12.2026
-**[v0.1.9](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.9)** — вкладки платформ із додатковою публікацією, вікно «Про програму». Примітки: `RELEASE_NOTES_0.1.9.md`.
+**[v0.1.10](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.10)** — на вкладках інших платформ сховано кнопку публікації в Telegram, а «Про програму» стало маленькою кнопкою збоку. Примітки: `RELEASE_NOTES_0.1.10.md`.
 
 ## Попередній stable — 23.12.2026
+**[v0.1.9](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.9)** — вкладки платформ із додатковою публікацією, вікно «Про програму». Примітки: `RELEASE_NOTES_0.1.9.md`.
+
+## Раніше — v0.1.8, 23.12.2026
 **[v0.1.8](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.8)** — панель «Інші платформи» й консольна команда `outputs` (лише читання). Примітки: `RELEASE_NOTES_0.1.8.md`.
 
 ## Раніше — v0.1.7, 14.12.2026

@@ -1,6 +1,6 @@
 # INFO Desktop
 
-**INFO Desktop 0.1.9 — Windows / Linux / macOS:** [다운로드](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.9). 0.1.9의 새 기능: 편집기에서 다른 플랫폼에 게시, 도움말이 있는 «정보» 창.
+**INFO Desktop 0.1.10 — Windows / Linux / macOS:** [다운로드](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.10). 0.1.10의 새 기능: 다른 플랫폼 탭에서는 Telegram 게시 버튼을 숨기고, «정보»는 옆의 작은 버튼으로 바꿨습니다.
 
 ## 기능
 
@@ -50,6 +50,6 @@ npm run tauri build
 
 ## 릴리스 상태
 
-현재 안정판은 **v0.1.9**입니다. Windows, Linux, macOS 패키지는 GitHub Releases에 게시되어 있습니다.
+현재 안정판은 **v0.1.10**입니다. Windows, Linux, macOS 패키지는 GitHub Releases에 게시되어 있습니다.
 
 **Copyright © 2026 Roman Zavada (Роман Завада). All rights reserved. Proprietary software.**

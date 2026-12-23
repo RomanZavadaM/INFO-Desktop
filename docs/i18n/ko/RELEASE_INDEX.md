@@ -2,10 +2,11 @@
 
 ## 현재 안정 버전:
 
-[v0.1.9](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.9) — 23.12.2026. 0.1.9의 새 기능: 편집기에서 다른 플랫폼에 게시, 도움말이 있는 «정보» 창.
+[v0.1.10](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.10) — 23.12.2026. 0.1.10의 새 기능: 다른 플랫폼 탭에서는 Telegram 게시 버튼을 숨기고, «정보»는 옆의 작은 버튼으로 바꿨습니다.
 
 ## 이전 릴리스
 
+- [v0.1.9](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.9)
 - [v0.1.8](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.8)
 - [v0.1.7](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.7)
 - [v0.1.6](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.6)

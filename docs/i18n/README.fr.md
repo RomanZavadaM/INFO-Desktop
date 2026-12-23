@@ -1,6 +1,6 @@
 # INFO Desktop
 
-**INFO Desktop 0.1.9 — Windows / Linux / macOS:** [Télécharger](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.9). Nouveautés 0.1.9 : publication sur d’autres plateformes depuis l’éditeur et fenêtre « À propos » avec aide.
+**INFO Desktop 0.1.10 — Windows / Linux / macOS:** [Télécharger](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.10). Nouveautés 0.1.10 : le bouton de publication Telegram est masqué dans les onglets des autres plateformes et « À propos » devient un petit bouton sur le côté.
 
 ## Fonctionnalités
 
@@ -50,6 +50,6 @@ Voir [Compilation](../BUILD.md), [Manuel utilisateur](../guides/USER_MANUAL.md),
 
 ## État de la version
 
-La version stable actuelle est **v0.1.9**. Les paquets pour Windows, Linux et macOS sont publiés dans GitHub Releases.
+La version stable actuelle est **v0.1.10**. Les paquets pour Windows, Linux et macOS sont publiés dans GitHub Releases.
 
 **Copyright © 2026 Roman Zavada (Роман Завада). All rights reserved. Proprietary software.**
