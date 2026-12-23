@@ -14,7 +14,7 @@ export function AboutPanel({hello,t}:{hello:Handshake|null;t:(k:string)=>string}
   <p>{t("about.summary")}</p>
   <p>Copyright © 2026 Roman Zavada (Роман Завада). All rights reserved.</p>
   <p className="selectable">{REPOSITORY}</p>
-  <p>{hello?`${t("about.server")}: ${hello.instance_name} · ${hello.server_version} · ${hello.protocol}`:t("about.offline")}</p>
+  <p>{hello?`${t("about.server")}: ${[hello.instance_name??hello.server_name,hello.server_version,hello.protocol].filter(Boolean).join(" · ")}`:t("about.offline")}</p>
   <h3>{t("about.help")}</h3>
   {HELP.map(k=><details key={k}><summary>{t(`help.${k}.title`)}</summary><p>{t(`help.${k}.text`)}</p></details>)}
   <h3>{t("about.license")}</h3>
