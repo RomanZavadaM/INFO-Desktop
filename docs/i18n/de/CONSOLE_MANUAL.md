@@ -1,6 +1,6 @@
 # INFO Desktop Konsolenmodus: Anleitung
 
-Stand: stabile Version 0.1.9. Zwei Modi: über das offene Fenster und eigenständig.
+Stand: stabile Version 0.1.10. Zwei Modi: über das offene Fenster und eigenständig.
 
 ## Was es ist
 

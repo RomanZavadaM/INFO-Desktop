@@ -2,10 +2,11 @@
 
 ## 現在の安定版：
 
-[v0.1.9](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.9) — 23.12.2026. 0.1.9 の新機能：エディターから他のプラットフォームへの公開と、ヘルプ付きの「このアプリについて」画面。
+[v0.1.10](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.10) — 23.12.2026. 0.1.10 の新機能：他のプラットフォームのタブでは Telegram の公開ボタンを非表示にし、「このアプリについて」は端の小さなボタンにしました。
 
 ## 過去のリリース
 
+- [v0.1.9](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.9)
 - [v0.1.8](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.8)
 - [v0.1.7](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.7)
 - [v0.1.6](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.6)

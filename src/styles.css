@@ -76,3 +76,4 @@
 .first-setup .fs-channel{display:grid;gap:6px;max-width:720px;margin:12px 0;padding:10px;border:1px solid rgba(128,128,128,.35);border-radius:8px}
 .outputs-table{width:100%;border-collapse:collapse;margin:8px 0 20px;font-size:13px}
 .outputs-table th,.outputs-table td{text-align:left;padding:4px 8px;border-bottom:1px solid rgba(127,127,127,.25)}
+.topbar-side{display:flex;gap:8px;align-items:center}.about-button{border:1px solid #cbd5e1;background:white;color:#64748b;border-radius:999px;width:30px;height:30px;line-height:1;padding:0}.about-button.active{background:#1f2937;color:white;border-color:#1f2937}

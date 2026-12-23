@@ -1,6 +1,6 @@
 # INFO Desktop — Compilation et plateformes
 
-Version stable actuelle : **0.1.9**.
+Version stable actuelle : **0.1.10**.
 
 Cibles : Windows 10/11 x64, macOS arm64 et x86_64, Linux x64.
 

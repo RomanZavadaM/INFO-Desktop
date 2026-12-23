@@ -1,6 +1,6 @@
 # INFO Desktop — 사용 설명서
 
-현재 안정 버전: **0.1.9**. [다운로드](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.9)
+현재 안정 버전: **0.1.10**. [다운로드](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.10)
 
 ## 서로 다른 두 가지
 
