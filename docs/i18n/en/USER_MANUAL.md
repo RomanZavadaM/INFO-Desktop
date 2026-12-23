@@ -30,6 +30,10 @@ The editor shows formatted text; B, I, U, quote and link act on the selection, �
 
 The «First setup» button works without a server and creates `info-first-setup.xlsx` on your computer; nothing is sent. Put the file on the server, load it with item 1 of `info menu`, then delete it: it contains access values.
 
+## Publishing to another platform
+
+Below the editor there are platform tabs. A platform tab (for example WhatsApp) has its own text: it is taken from the editor and then edited separately. Choose a channel and press “Publish”: this is an **additional** publication and the Telegram state of the item does not change. Do it before publishing to Telegram, because a published item leaves the queue.
+
 ## Server settings (XLSX)
 
 In «Settings»: download the current file, edit a copy, check it, run the «what changes» probe, apply after confirmation; «Roll back» returns the previous state. Requires `settings.read` and `settings.write`.

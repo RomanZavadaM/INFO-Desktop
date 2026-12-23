@@ -1,6 +1,7 @@
 import {useEffect,useMemo,useRef,useState} from "react";
 import {FirstSetupPanel} from "./FirstSetup";
-import {Channel,Handshake,InfoServerClient,ItemDetail,MediaDescriptor,OutputsReport,ProbeStatus,QueueItem,SettingsStatus,Theme,Why} from "./protocol";
+import {OutputInfo,Channel,Handshake,InfoServerClient,ItemDetail,MediaDescriptor,OutputsReport,ProbeStatus,QueueItem,SettingsStatus,Theme,Why} from "./protocol";
+import {PlatformComposer,PlatformDraft,emptyDraft} from "./PlatformComposer";
 import {defaultLanguage,Language,languages,translator} from "./i18n";
 import pkg from "../package.json";
 import {invoke} from "@tauri-apps/api/core";
@@ -82,10 +83,17 @@ function VisualTextEditor({html,onChange,t}:{html:string;onChange:(value:string)
 
 function HtmlPreview({html}:{html:string}){return <div className="article-text rendered" dangerouslySetInnerHTML={{__html:safeHtml(html)}}/>}
 
+function PlatformTabs({platforms,tab,onTab}:{platforms:OutputInfo[];tab:string;onTab:(k:string)=>void}){
+ const later=["TikTok","Facebook"].filter(n=>!platforms.some(p=>p.platform===n));
+ return <div className="platform-tabs">
+  <button className={tab===""?"active":""} onClick={()=>onTab("")}>Telegram</button>
+  {platforms.map(p=><button key={p.key} className={tab===p.key?"active":""} onClick={()=>onTab(p.key)}>{p.platform}</button>)}
+  {later.map(n=><button key={n} disabled>{n}</button>)}
+ </div>
+}
 function TelegramPreview({title,html,media,t}:{title:string;html:string;media:MediaDescriptor[];t:(k:string)=>string}){
  const hasMedia=media.some(m=>m.preview_available);
  return <div className="platform-preview">
-  <div className="platform-tabs"><button className="active">Telegram</button><button disabled>TikTok</button><button disabled>Facebook</button></div>
   <div className="telegram-stage">
    <div className="telegram-bubble">
     {hasMedia&&<div className="telegram-media-placeholder">{t("preview.media_from_item")}</div>}
@@ -204,7 +212,8 @@ export function App(){
  const[active,setActive]=useState("*");const[busy,setBusy]=useState(false);const[error,setError]=useState("");const[notice,setNotice]=useState("");const[registration,setRegistration]=useState<RegistrationSummary|null>(null);
  const[editTitle,setEditTitle]=useState("");const[editText,setEditText]=useState("");const[editChannel,setEditChannel]=useState("");
  const[creating,setCreating]=useState(false);const[newTitle,setNewTitle]=useState("");const[newText,setNewText]=useState("");const[newChannel,setNewChannel]=useState("");const[newUrl,setNewUrl]=useState("");
- const[why,setWhy]=useState<Why|null>(null);const[view,setView]=useState<"queue"|"settings"|"themes"|"outputs"|"firstsetup">("queue");
+ const[why,setWhy]=useState<Why|null>(null);
+ const[platforms,setPlatforms]=useState<OutputInfo[]>([]);const[tab,setTab]=useState("");const[drafts,setDrafts]=useState<Record<string,PlatformDraft>>({});const[view,setView]=useState<"queue"|"settings"|"themes"|"outputs"|"firstsetup">("queue");
  const[queueSearch,setQueueSearch]=useState("");const[queueBucket,setQueueBucket]=useState("*");
  const[consoleAllowed,setConsoleAllowed]=useState(()=>localStorage.getItem("info-desktop-console")==="1");const[consoleLast,setConsoleLast]=useState("");
  const client=useMemo(()=>new InfoServerClient(server.trim(),deviceId.trim(),serverCaDer),[server,deviceId,serverCaDer]);
@@ -216,13 +225,18 @@ export function App(){
   if(!needle)return true;
   return [i.id,i.title,i.channel,i.channel_name,i.bucket].some(v=>String(v??"").toLocaleLowerCase().includes(needle));
  })},[queue,active,queueBucket,queueSearch]);
- const dirty=Boolean(selected)&&(editTitle!==(selected?.title??"")||editText!==(selected?.draft_text??"")||editChannel!==(selected?.channel??""));
+ const platformEdited=Object.values(drafts).some(d=>d.edited);
+ const dirty=Boolean(selected)&&(platformEdited||editTitle!==(selected?.title??"")||editText!==(selected?.draft_text??"")||editChannel!==(selected?.channel??""));
+ useEffect(()=>{setDrafts({})},[selected?.id]);
  useEffect(()=>{setWhy(null);setEditTitle(selected?.title??"");setEditText(selected?.draft_text??"");setEditChannel(selected?.channel??"")},[selected]);
  useEffect(()=>{if(!dirty)return;const beforeUnload=(e:BeforeUnloadEvent)=>{e.preventDefault();e.returnValue=""};window.addEventListener("beforeunload",beforeUnload);return()=>window.removeEventListener("beforeunload",beforeUnload)},[dirty]);
  useEffect(()=>{if(!deviceId.trim()||!credentialExpiry)return;invoke("remember_credential_expiry",{deviceId:deviceId.trim(),credentialExpiresAt:credentialExpiry}).catch(()=>{})},[deviceId,credentialExpiry]);
  useEffect(()=>{if(!server.trim()||!deviceId.trim()||!serverCaDer)return;invoke("console_bridge_sync",{enabled:consoleAllowed,server:server.trim(),deviceId:deviceId.trim(),serverCaDer}).catch(()=>{})},[consoleAllowed,server,deviceId,serverCaDer]);
  useEffect(()=>{let off:(()=>void)|undefined;let dead=false;listen<{method:string;path:string;status:number}>("console-activity",e=>setConsoleLast(`${e.payload.method} ${e.payload.path} \u2192 ${e.payload.status}`)).then(f=>{if(dead)f();else off=f}).catch(()=>{});return()=>{dead=true;off?.()}},[]);
 
+ async function refreshPlatforms(){try{const r=await client.outputs();setPlatforms(r.outputs.filter(o=>o.accepts_posts))}catch(e){setError(e instanceof Error?e.message:String(e))}}
+ useEffect(()=>{if(hello?.capabilities?.includes("outputs.publish"))void refreshPlatforms();else{setPlatforms([]);setTab("")}},[hello]);
+ function platformSafe(){return !platformEdited||window.confirm(t("queue.discard_confirm"))}
  function confirmDiscard(){return !dirty||window.confirm(t("queue.discard_confirm"))}
  function nextVisibleAfter(id:string|number){const idx=visible.findIndex(x=>String(x.id)===String(id));if(idx<0)return visible[0]??null;return visible[idx+1]??visible[idx-1]??null}
  function replaceQueueDetail(detail:ItemDetail){setQueue(prev=>prev.map(x=>String(x.id)===String(detail.id)?{...x,...detail}:x))}
@@ -246,9 +260,9 @@ export function App(){
    await load();
   }catch(e){setHello(null);setChannels([]);setQueue([]);setSelected(null);setError(e instanceof Error?e.message:String(e))}finally{setBusy(false)}}
  async function open(i:QueueItem){if(String(selected?.id)===String(i.id))return;if(!confirmDiscard())return;setBusy(true);setError("");try{setSelected(await client.item(i.id))}catch(e){setError(e instanceof Error?e.message:String(e))}finally{setBusy(false)}}
- async function actAndAdvance(fn:()=>Promise<unknown>,message:string){if(!selected)return;const currentId=selected.id;const next=nextVisibleAfter(currentId);setBusy(true);setError("");setNotice("");try{await fn();setQueue(prev=>prev.filter(x=>String(x.id)!==String(currentId)));setNotice(message);setSelected(next&&String(next.id)!==String(currentId)?await client.item(next.id):null)}catch(e){setError(e instanceof Error?e.message:String(e))}finally{setBusy(false)}}
+ async function actAndAdvance(fn:()=>Promise<unknown>,message:string){if(!selected||!platformSafe())return;const currentId=selected.id;const next=nextVisibleAfter(currentId);setBusy(true);setError("");setNotice("");try{await fn();setQueue(prev=>prev.filter(x=>String(x.id)!==String(currentId)));setNotice(message);setSelected(next&&String(next.id)!==String(currentId)?await client.item(next.id):null)}catch(e){setError(e instanceof Error?e.message:String(e))}finally{setBusy(false)}}
  async function loadWhy(){if(!selected)return;setBusy(true);setError("");try{setWhy(await client.why(selected.id,editChannel||selected.channel))}catch(e){setError(e instanceof Error?e.message:String(e))}finally{setBusy(false)}}
- async function save(advance=false){if(!selected)return;const currentId=selected.id;const next=advance?nextVisibleAfter(currentId):null;setBusy(true);setError("");setNotice("");try{const r=await client.save(currentId,{title:editTitle,draft_text:editText,channel:editChannel});const saved=await client.item(r.item_id);replaceQueueDetail(saved);setNotice(t("notice.saved"));setSelected(advance&&next&&String(next.id)!==String(currentId)?await client.item(next.id):saved)}catch(e){setError(e instanceof Error?e.message:String(e))}finally{setBusy(false)}}
+ async function save(advance=false){if(!selected||(advance&&!platformSafe()))return;const currentId=selected.id;const next=advance?nextVisibleAfter(currentId):null;setBusy(true);setError("");setNotice("");try{const r=await client.save(currentId,{title:editTitle,draft_text:editText,channel:editChannel});const saved=await client.item(r.item_id);replaceQueueDetail(saved);setNotice(t("notice.saved"));setSelected(advance&&next&&String(next.id)!==String(currentId)?await client.item(next.id):saved)}catch(e){setError(e instanceof Error?e.message:String(e))}finally{setBusy(false)}}
  async function createNew(){setBusy(true);setError("");setNotice("");try{const r=await client.create({title:newTitle,draft_text:newText,channel:newChannel,url:newUrl});setCreating(false);setNewTitle("");setNewText("");setNewUrl("");setNotice(t("notice.created"));await reloadQueue(r.item_id)}catch(e){setError(e instanceof Error?e.message:String(e))}finally{setBusy(false)}}
  async function importRegistrationFile(file:File|undefined){if(!file)return;setError("");try{const parsed=await importRegistration(await file.text());setRegistration(parsed);const serverUrl=`https://${parsed.server}:${parsed.port}`;setServer(serverUrl);setServerCertificateDer(parsed.server_ca_der);localStorage.setItem("info-desktop-server",serverUrl);localStorage.setItem("info-desktop-server-cert",parsed.server_ca_der);const activated=await activateRegistration(parsed,"INFO Desktop");setDeviceId(activated.device_id);setCredentialExpiry(activated.credential_expires_at);localStorage.setItem("info-desktop-device-id",activated.device_id);localStorage.setItem("info-desktop-credential-expiry",activated.credential_expires_at)}catch(e){setRegistration(null);setError(e instanceof Error?e.message:String(e))}}
  function lang(v:Language){setLanguage(v);localStorage.setItem("info-desktop-language",v)}
@@ -279,7 +293,9 @@ export function App(){
     <div className="editor-head"><h2>{t("item.title")} #{selected.id} {dirty&&<span className="dirty-mark">{t("queue.unsaved")}</span>}</h2><select value={editChannel} onChange={e=>setEditChannel(e.target.value)}>{channels.map(c=><option key={c.code} value={c.code}>{c.name}</option>)}</select></div>
     <input className="title-editor" value={editTitle} onChange={e=>setEditTitle(e.target.value)}/>
     <VisualTextEditor key={String(selected.id)} html={editText} onChange={setEditText} t={t}/>
-    <div className="preview-label">{t("preview.telegram")}</div><TelegramPreview title={editTitle} html={editText} media={media} t={t}/>
+    <div className="preview-label">{tab===""?t("preview.telegram"):t("post.label")}</div>
+    <PlatformTabs platforms={platforms} tab={tab} onTab={k=>{setTab(k);if(k)void refreshPlatforms()}}/>
+    {platforms.some(p=>p.key===tab)?platforms.filter(p=>p.key===tab).map(p=><PlatformComposer key={`${p.key}-${selected.id}`} client={client} platform={p} itemId={selected.id} title={editTitle} html={editText} draft={drafts[p.key]??emptyDraft} onDraft={d=>setDrafts(all=>({...all,[p.key]:{...(all[p.key]??emptyDraft),...d}}))} onRefresh={refreshPlatforms} t={t}/>):<TelegramPreview title={editTitle} html={editText} media={media} t={t}/>}
     <div className="actions sticky-actions"><button onClick={()=>save(false)} disabled={busy}>{t("action.save")}</button><button onClick={()=>save(true)} disabled={busy}>{t("action.save_next")}</button><button className="publish" onClick={()=>actAndAdvance(async()=>{const saved=await client.save(selected.id,{title:editTitle,draft_text:editText,channel:editChannel});await client.publish(saved.item_id)},t("notice.published"))} disabled={busy}>{t("action.publish")}</button><button className="ghost" onClick={()=>{if(confirmDiscard())void actAndAdvance(()=>client.defer(selected.id,60),t("notice.deferred"))}} disabled={busy}>{t("action.defer_hour")}</button><button className="danger" onClick={()=>{if(confirmDiscard())void actAndAdvance(()=>client.skip(selected.id),t("notice.skipped"))}} disabled={busy}>{t("action.skip")}</button></div>
     <div className="why-block"><button onClick={loadWhy} disabled={busy}>{t("why.button")}</button></div>{why&&<WhyPanel why={why} t={t}/>}
     <div className="detail-meta"><span>{t("item.channel")}: {selected.channel_name??selected.channel}</span><span>{selected.bucket}{typeof selected.quality_score==="number"?` · ${selected.quality_score.toFixed(1)}`:""}</span></div>

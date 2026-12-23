@@ -30,6 +30,10 @@ Der Editor zeigt formatierten Text; B, I, U, Zitat und Link wirken auf die Auswa
 
 Die Schaltfläche «Ersteinrichtung» funktioniert ohne Server und erzeugt `info-first-setup.xlsx` auf Ihrem Rechner; nichts wird gesendet. Datei auf den Server legen, mit Punkt 1 von `info menu` laden und danach löschen: sie enthält Zugangswerte.
 
+## Veröffentlichung auf einer weiteren Plattform
+
+Unter dem Editor befinden sich Plattform-Tabs. Ein Plattform-Tab (z. B. WhatsApp) hat einen eigenen Text: Er wird aus dem Editor übernommen und dann getrennt bearbeitet. Wählen Sie einen Kanal und drücken Sie «Veröffentlichen»: Dies ist eine **zusätzliche** Veröffentlichung, der Telegram-Status bleibt unverändert. Tun Sie das vor der Telegram-Veröffentlichung, denn veröffentlichtes Material verlässt die Warteschlange.
+
 ## Servereinstellungen (XLSX)
 
 Unter «Einstellungen»: aktuelle Datei laden, Kopie bearbeiten, prüfen, Probe «was ändert sich» ausführen, nach Bestätigung anwenden; «Zurücksetzen» stellt den vorherigen Stand her. Erfordert `settings.read` und `settings.write`.

@@ -27,6 +27,8 @@ Run `info-desktop-cli` without arguments for the full help.
 | List channels | `channels` |
 | Server diagnostics report (read-only) | `diagnostics` |
 | Status of other platforms (read-only; if the server provides it) | `outputs` |
+| Text of an item for another platform | `outputs render <id>` |
+| Additional publication to another platform | `outputs post --platform whatsapp --channel <code> --text-file post.txt [--item <id>]` |
 | Published rows of a channel (read-only) | `published --channel CODE [--hours N]` |
 | Device key lifetime | `key status`, `key renew` |
 | Queue | `queue list [--limit N] [--cursor N] [--channel CODE] [--bucket GROUP]` |

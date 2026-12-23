@@ -27,6 +27,8 @@
 | 채널 목록 | `channels` |
 | 서버 진단 보고서(읽기 전용) | `diagnostics` |
 | 다른 플랫폼 상태(읽기 전용, 서버가 제공하는 경우) | `outputs` |
+| 다른 플랫폼용 자료 텍스트 | `outputs render <id>` |
+| 다른 플랫폼에 추가 게시 | `outputs post --platform whatsapp --channel <code> --text-file post.txt [--item <id>]` |
 | 채널의 게시된 행(읽기 전용) | `published --channel CODE [--hours N]` |
 | 키 유효 기간 | `key status`, `key renew` |
 | 대기열 | `queue list [--limit N] [--cursor N] [--channel CODE] [--bucket GROUP]` |

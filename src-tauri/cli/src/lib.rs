@@ -34,6 +34,9 @@ pub const USAGE: &str = "INFO Desktop, консольний режим
   key renew                          поновити ключ, поки він чинний (за 3 дні до кінця консоль попереджає)
   diagnostics                        звіт діагностики, який підготував сервер (лише читання)
   outputs                            стан інших платформ, якщо сервер його дає (лише читання)
+  outputs render <номер>             текст матеріалу для іншої платформи
+  outputs post --platform P --channel C (--text T | --text-file F) [--item N] [--id X]
+                                     додаткова публікація; повтор з тим самим --id не дублює
   published --channel КОД [--hours N] [--limit N] [--offset N]
                                      опубліковані рядки каналу за останні години (за замовчуванням 72, до 720) для звірки з експортом; лише читання
 
@@ -81,6 +84,8 @@ pub enum Command {
     KeyRenew,
     Diagnostics,
     Outputs,
+    OutputsRender { id: u64 },
+    OutputsPost { platform: String, channel: String, text: Text, item: Option<u64>, job: String },
     Published { channel: String, hours: u32, limit: u32, offset: u32 },
     QueueList { limit: u32, cursor: u32, channel: String, bucket: String },
     QueueShow { id: u64 },
@@ -226,7 +231,25 @@ pub fn parse_args(args: &[String]) -> Result<Cli, String> {
         "status" => Command::Status,
         "channels" => Command::Channels,
         "diagnostics" => Command::Diagnostics,
-        "outputs" => Command::Outputs,
+        "outputs" => match pop(&mut rest).as_deref() {
+            None => Command::Outputs,
+            Some("render") => Command::OutputsRender { id: take_id(&mut rest)? },
+            Some("post") => {
+                let platform = code_value(&need(take_opt(&mut rest, "--platform")?, "--platform")?, "--platform")?;
+                let channel = code_value(&need(take_opt(&mut rest, "--channel")?, "--channel")?, "--channel")?;
+                let text = take_either(&mut rest, "--text", "--text-file")?;
+                let item = match take_opt(&mut rest, "--item")? {
+                    Some(v) => Some(v.parse::<u64>().map_err(|_| format!("Некоректний номер матеріалу: {v}"))?),
+                    None => None,
+                };
+                let job = match take_opt(&mut rest, "--id")? {
+                    Some(v) => code_value(&v, "--id")?,
+                    None => format!("cli-{}", std::time::UNIX_EPOCH.elapsed().map(|d| d.as_millis()).unwrap_or(0)),
+                };
+                Command::OutputsPost { platform, channel, text, item, job }
+            }
+            _ => return Err("Невідома підкоманда outputs (render або post)".to_string()),
+        },
         "published" => {
             let channel = code_value(&need(take_opt(&mut rest, "--channel")?, "--channel")?, "--channel")?;
             let hours = number(take_opt(&mut rest, "--hours")?, "--hours", 72, 1, 720)?;
@@ -350,6 +373,15 @@ pub fn build_request(command: &Command, read: &dyn Fn(&str) -> Result<String, St
         Command::Channels => Ok(Some(Req::Get("/channels".to_string()))),
         Command::Diagnostics => Ok(Some(Req::Get("/diagnostics".to_string()))),
         Command::Outputs => Ok(Some(Req::Get("/outputs".to_string()))),
+        Command::OutputsRender { id } => post("/outputs/render".to_string(), serde_json::json!({"item_id": id})),
+        Command::OutputsPost { platform, channel, text, item, job } => {
+            let text = resolve(text, read)?;
+            let mut body = serde_json::json!({"platform": platform, "channel": channel, "text": text, "id": job});
+            if let Some(n) = item {
+                body["item_id"] = serde_json::Value::from(*n);
+            }
+            post("/outputs/publish".to_string(), body)
+        }
         Command::Published { channel, hours, limit, offset } => Ok(Some(Req::Get(format!(
             "/published?channel={channel}&hours={hours}&limit={limit}&offset={offset}"
         )))),
@@ -893,6 +925,15 @@ mod tests {
         assert_eq!(req(&["settings", "status"]), Req::Get("/settings/status".into()));
         assert_eq!(req(&["diagnostics"]), Req::Get("/diagnostics".into()));
         assert_eq!(req(&["outputs"]), Req::Get("/outputs".into()));
+        assert_eq!(req(&["outputs", "render", "3"]), Req::Post("/outputs/render".into(), "{\"item_id\":3}".into()));
+        match req(&["outputs", "post", "--platform", "whatsapp", "--channel", "lviv", "--text", "т", "--item", "3", "--id", "job-00000001"]) {
+            Req::Post(path, body) => {
+                assert_eq!(path, "/outputs/publish");
+                let v: serde_json::Value = serde_json::from_str(&body).unwrap();
+                assert_eq!((v["id"].as_str(), v["item_id"].as_u64()), (Some("job-00000001"), Some(3)));
+            }
+            other => panic!("очікувався POST: {other:?}"),
+        }
         assert_eq!(
             req(&["published", "--channel", "war"]),
             Req::Get("/published?channel=war&hours=72&limit=500&offset=0".into())

@@ -27,6 +27,8 @@ Stand: stabile Version 0.1.8. Zwei Modi: über das offene Fenster und eigenstän
 | Kanäle auflisten | `channels` |
 | Diagnosebericht des Servers (nur Lesen) | `diagnostics` |
 | Status weiterer Plattformen (nur Lesen; wenn der Server ihn liefert) | `outputs` |
+| Text eines Materials für eine weitere Plattform | `outputs render <id>` |
+| Zusätzliche Veröffentlichung auf einer weiteren Plattform | `outputs post --platform whatsapp --channel <code> --text-file post.txt [--item <id>]` |
 | Veröffentlichte Zeilen eines Kanals (nur Lesen) | `published --channel CODE [--hours N]` |
 | Gültigkeit des Schlüssels | `key status`, `key renew` |
 | Warteschlange | `queue list [--limit N] [--cursor N] [--channel CODE] [--bucket GROUP]` |
