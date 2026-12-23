@@ -1,6 +1,6 @@
 # INFO Desktop — Manuel utilisateur
 
-Version stable actuelle : **0.1.8**. [Télécharger](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.8)
+Version stable actuelle : **0.1.9**. [Télécharger](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.9)
 
 ## Deux choses différentes
 
@@ -29,6 +29,10 @@ L'éditeur montre le texte mis en forme ; B, I, U, citation et lien agissent sur
 ## Première configuration
 
 Le bouton « Première configuration » fonctionne sans serveur et crée `info-first-setup.xlsx` sur votre ordinateur ; rien n'est envoyé. Placez le fichier sur le serveur, chargez-le avec le point 1 de `info menu`, puis supprimez-le : il contient des accès.
+
+## Publication sur une autre plateforme
+
+Sous l’éditeur se trouvent des onglets de plateformes. L’onglet d’une plateforme (par exemple WhatsApp) a son propre texte : repris de l’éditeur puis modifié séparément. Choisissez un canal et appuyez sur « Publier » : c’est une publication **supplémentaire**, l’état dans Telegram ne change pas. Faites-le avant la publication Telegram, car un élément publié quitte la file.
 
 ## Réglages du serveur (XLSX)
 

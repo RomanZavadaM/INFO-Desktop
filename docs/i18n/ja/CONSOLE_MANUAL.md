@@ -1,6 +1,6 @@
 # INFO Desktop コンソールモード：マニュアル
 
-状態：安定版 0.1.8。開いたウィンドウ経由と単独の二つのモードがあります。
+状態：安定版 0.1.9。開いたウィンドウ経由と単独の二つのモードがあります。
 
 ## 概要
 
@@ -27,6 +27,8 @@
 | チャンネル一覧 | `channels` |
 | サーバー診断レポート（読み取り専用） | `diagnostics` |
 | 他のプラットフォームの状態（読み取り専用、サーバーが提供する場合） | `outputs` |
+| 他のプラットフォーム向けの素材テキスト | `outputs render <id>` |
+| 他のプラットフォームへの追加公開 | `outputs post --platform whatsapp --channel <code> --text-file post.txt [--item <id>]` |
 | チャンネルの公開済み行（読み取り専用） | `published --channel CODE [--hours N]` |
 | キーの有効期限 | `key status`, `key renew` |
 | キュー | `queue list [--limit N] [--cursor N] [--channel CODE] [--bucket GROUP]` |

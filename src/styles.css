@@ -19,6 +19,12 @@
 .platform-tabs button{border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:5px 10px;font-size:12px;color:#475569}
 .platform-tabs button.active{background:#229ed9;color:#fff;border-color:#229ed9}
 .platform-tabs button:disabled{opacity:.45;cursor:default}
+.platform-composer{display:flex;flex-direction:column;gap:8px;padding:10px}
+.platform-composer textarea{width:100%;box-sizing:border-box;font:inherit;padding:8px;resize:vertical}
+.platform-composer label{display:flex;gap:8px;align-items:center}
+.platform-composer .composer-hint{margin:0;font-size:12px;opacity:.75}
+.platform-composer .over-limit{color:#b42318}
+.platform-composer .notice-banner{border:1px solid #15803d;border-radius:10px;padding:10px 12px;font-size:13px}
 .telegram-stage{padding:18px;background:linear-gradient(135deg,#d8eef7,#d7ead8);min-height:180px}
 .telegram-bubble{position:relative;max-width:560px;margin:0 auto;background:#fff;border-radius:14px 14px 14px 4px;padding:10px 12px 18px;box-shadow:0 1px 2px rgba(15,23,42,.18);font-size:14px;line-height:1.42}
 .telegram-channel{font-weight:700;color:#229ed9;margin-bottom:5px}
@@ -30,6 +36,10 @@
 .telegram-time{position:absolute;right:10px;bottom:4px;color:#94a3b8;font-size:10px}
 
 .app-version{margin-left:8px;opacity:.65;font-size:12px}
+.about-panel{max-width:860px;overflow:auto;min-height:0}
+.about-panel summary{cursor:pointer;padding:6px 0}
+.about-panel pre{white-space:pre-wrap;font-size:12px;line-height:1.5}
+.about-panel .selectable{user-select:text}
 .why-block{margin:12px 0 4px}
 .why-panel{border:1px solid var(--line,#d0d7de);border-radius:10px;padding:12px;margin:8px 0}
 .why-row{display:flex;gap:10px;padding:3px 0;font-size:13px}

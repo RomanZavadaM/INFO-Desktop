@@ -1,6 +1,6 @@
 # INFO Desktop — 사용 설명서
 
-현재 안정 버전: **0.1.8**. [다운로드](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.8)
+현재 안정 버전: **0.1.9**. [다운로드](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.9)
 
 ## 서로 다른 두 가지
 
@@ -29,6 +29,10 @@
 ## 첫 설정
 
 「첫 설정」 버튼은 서버 없이 동작하며 컴퓨터에 `info-first-setup.xlsx`를 만듭니다. 아무것도 전송되지 않습니다. 파일을 서버에 두고 `info menu` 1번으로 불러온 뒤, 접속 정보가 있으므로 삭제하세요.
+
+## 다른 플랫폼에 게시
+
+편집기 아래에 플랫폼 탭이 있습니다. 플랫폼 탭(예: WhatsApp)에는 별도의 텍스트가 있으며, 편집기에서 가져온 뒤 따로 수정합니다. 채널을 고르고 «게시»를 누르세요. 이는 **추가** 게시이며 Telegram 상태는 바뀌지 않습니다. 게시된 자료는 대기열에서 빠지므로 Telegram 게시보다 먼저 하세요.
 
 ## 서버 설정(XLSX)
 

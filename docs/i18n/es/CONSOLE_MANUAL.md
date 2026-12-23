@@ -1,6 +1,6 @@
 # Modo consola de INFO Desktop: manual
 
-Estado: versión estable 0.1.8. Dos modos: a través de la ventana abierta y autónomo.
+Estado: versión estable 0.1.9. Dos modos: a través de la ventana abierta y autónomo.
 
 ## Qué es
 
@@ -27,6 +27,8 @@ Ejecute `info-desktop-cli` sin argumentos para ver la ayuda completa.
 | Lista de canales | `channels` |
 | Informe de diagnóstico del servidor (solo lectura) | `diagnostics` |
 | Estado de otras plataformas (solo lectura; si el servidor lo ofrece) | `outputs` |
+| Texto del material para otra plataforma | `outputs render <id>` |
+| Publicación adicional en otra plataforma | `outputs post --platform whatsapp --channel <code> --text-file post.txt [--item <id>]` |
 | Filas publicadas de un canal (solo lectura) | `published --channel CODE [--hours N]` |
 | Vigencia de la clave | `key status`, `key renew` |
 | Cola | `queue list [--limit N] [--cursor N] [--channel CODE] [--bucket GROUP]` |

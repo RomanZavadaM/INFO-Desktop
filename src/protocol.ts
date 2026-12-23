@@ -33,7 +33,8 @@ export interface ProbeStatus{state:"none"|"queued"|"running"|"done"|"error";id?:
 export interface Theme{code:string;title:string;enabled:boolean;words:string[]}
 export interface ThemeTest{matched:string[];words:number}
 export interface OutputChannel{code:string;title:string;last_sent_at:string;sent_24h:number|null;queued:number|null}
-export interface OutputInfo{platform:string;generated_at:string;age_minutes:number;stopped:string;error:string;selection_at:string;channels:OutputChannel[]}
+export interface OutputPost{id:string;channel:string;state:"queued"|"sent"|"failed"|"unknown";error:string;at:string}
+export interface OutputInfo{platform:string;key:string;accepts_posts:boolean;posts:OutputPost[];generated_at:string;age_minutes:number;stopped:string;error:string;selection_at:string;channels:OutputChannel[]}
 export interface OutputsReport{outputs:OutputInfo[];invalid:number}
 export interface ItemDetail extends QueueItem{draft_text?:string;winner_channel?:string;eligible_channels?:string[];event?:{url?:string;first_source?:string;first_published_at?:string;topics?:string[];sources?:string[]};materials?:SourceMaterial[]}
 
@@ -94,6 +95,8 @@ export class InfoServerClient{
   settingsProbe(hours=48){return postJson<{ok:boolean;id:string}>(`${baseUrl(this.server)}/api/info-desktop/v1/settings/probe`,this.deviceId,this.serverCaDer,{hours})}
   settingsProbeStatus(){return getJson<ProbeStatus>(`${baseUrl(this.server)}/api/info-desktop/v1/settings/probe`,this.deviceId,this.serverCaDer)}
   outputs(){return getJson<OutputsReport>(`${baseUrl(this.server)}/api/info-desktop/v1/outputs`,this.deviceId,this.serverCaDer)}
+  renderOutput(item_id:string|number,draft_text:string){return postJson<{text:string;limit:number}>(`${baseUrl(this.server)}/api/info-desktop/v1/outputs/render`,this.deviceId,this.serverCaDer,{item_id:Number(item_id),draft_text})}
+  publishOutput(payload:{platform:string;id:string;channel:string;text:string;item_id?:number;title?:string}){return postJson<{ok:boolean;state:string}>(`${baseUrl(this.server)}/api/info-desktop/v1/outputs/publish`,this.deviceId,this.serverCaDer,payload)}
   themes(){return getJson<{themes:Theme[]}>(`${baseUrl(this.server)}/api/info-desktop/v1/themes`,this.deviceId,this.serverCaDer)}
   themesTest(words:string[],text:string){return postJson<ThemeTest>(`${baseUrl(this.server)}/api/info-desktop/v1/themes/test`,this.deviceId,this.serverCaDer,{words,text})}
   themesSave(topic:string,words:string[]){return postJson<{ok:boolean;topic:string;words:number}>(`${baseUrl(this.server)}/api/info-desktop/v1/themes/save`,this.deviceId,this.serverCaDer,{topic,words})}
