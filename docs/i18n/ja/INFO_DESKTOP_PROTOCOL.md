@@ -19,3 +19,7 @@ Credentials are device secrets and must not be committed to Git or packaged into
 - XLSX 設定（スコープ `settings.read`、`settings.write`）：`GET /settings/status`、`GET /settings/xlsx`、`POST /settings/xlsx/check`、`POST /settings/xlsx/apply`、`POST /settings/xlsx/rollback` - エクスポート、適用なしの確認、1 段階のロールバック付き適用；Telegram ボットや `info menu` と同じ形式とルール。
 
 - 試行：`POST /settings/probe`（202）、`GET /settings/probe`（状態 `none|queued|running|done|error` とレポート本文）。トピック：`GET /themes`、`POST /themes/test` `{words,text}`、`POST /themes/save` `{topic,words}`（元の状態はロールバック用に保持）。
+
+- `GET /outputs` - 他のプラットフォームに投稿するサービスの状態（scope `queue.read`、読み取り専用）。
+- `POST /outputs/render` `{item_id, draft_text?}`（scope `item.read`）- 素材からプラットフォーム向けの本文を作成：`{text, limit}`。何も保存しません。
+- `POST /outputs/publish` `{platform, id, channel, text, item_id?, title?}`（scope `publish.write`）- プラットフォームのサービスの待ち行列に投稿を追加：`{ok, state}`。同じ `id` を再送しても増えません。handshake に `outputs.publish` がある場合のみ利用でき、素材の Telegram 側の状態は変わりません。

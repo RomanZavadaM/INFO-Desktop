@@ -13,6 +13,8 @@
 - réglages via Excel (XLSX) : export, vérification sans application, essai « ce qui change en 48 h », application confirmée, retour arrière ;
 - thèmes : édition des mots-clés et vérification sur un texte d'exemple ;
 - **formulaire de première configuration** (depuis 0.1.6), mode console, sept langues d'interface.
+- autres plateformes (depuis la 0.1.9) : onglets sous l’éditeur avec leur propre texte et une publication **supplémentaire** (actuellement WhatsApp), ainsi que le bouton « Autres plateformes » avec l’état de l’envoi ; le serveur doit disposer du service correspondant ;
+- « À propos » : version, aide, licence.
 
 ## Formulaire de première configuration
 

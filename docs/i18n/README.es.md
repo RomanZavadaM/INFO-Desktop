@@ -13,6 +13,8 @@
 - ajustes mediante Excel (XLSX): exportación, comprobación sin aplicar, prueba «qué cambia en 48 h», aplicación confirmada, reversión;
 - temas: edición de palabras clave y comprobación con un texto de ejemplo;
 - **formulario de primera configuración** (desde 0.1.6), modo consola, siete idiomas de interfaz.
+- otras plataformas (desde 0.1.9): pestañas bajo el editor con texto propio y una publicación **adicional** (ahora WhatsApp), y el botón «Otras plataformas» con el estado del envío; el servidor necesita el servicio correspondiente;
+- «Acerca de»: versión, ayuda, licencia.
 
 ## Formulario de primera configuración
 

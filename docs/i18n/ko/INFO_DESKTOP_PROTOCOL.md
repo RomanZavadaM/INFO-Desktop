@@ -19,3 +19,7 @@ Credentials are device secrets and must not be committed to Git or packaged into
 - XLSX 설정(scope `settings.read`, `settings.write`): `GET /settings/status`, `GET /settings/xlsx`, `POST /settings/xlsx/check`, `POST /settings/xlsx/apply`, `POST /settings/xlsx/rollback` - 내보내기, 적용 없이 확인, 한 단계 되돌리기가 있는 적용; Telegram 봇 및 `info menu`와 같은 형식과 규칙.
 
 - 시험: `POST /settings/probe`(202), `GET /settings/probe`(상태 `none|queued|running|done|error` 및 보고서 텍스트). 주제: `GET /themes`, `POST /themes/test` `{words,text}`, `POST /themes/save` `{topic,words}`(이전 상태는 되돌리기용으로 보관).
+
+- `GET /outputs` - 다른 플랫폼에 게시하는 서비스의 상태(scope `queue.read`, 읽기 전용).
+- `POST /outputs/render` `{item_id, draft_text?}` (scope `item.read`) - 항목에서 플랫폼용 본문 생성: `{text, limit}`; 아무것도 저장하지 않습니다.
+- `POST /outputs/publish` `{platform, id, channel, text, item_id?, title?}` (scope `publish.write`) - 플랫폼 서비스의 대기열에 게시물 추가: `{ok, state}`; 같은 `id`를 다시 보내도 추가되지 않습니다. handshake에 `outputs.publish`가 있을 때만 사용할 수 있으며 항목의 Telegram 상태는 바뀌지 않습니다.

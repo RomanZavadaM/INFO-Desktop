@@ -13,7 +13,7 @@
 - `GET /status`
 - `GET /channels`
 - `GET /diagnostics` - звіт діагностики, який готує сервер окремою службою (scope `queue.read`, лише читання); без звіту `available=false`
-- `GET /outputs` - стан служб сервера, що публікують на інші платформи (scope `queue.read`, лише читання): `outputs[]` (`platform`, `generated_at`, `age_minutes`, `stopped`, `error`, `selection_at`, `channels[]`: `code`, `title`, `last_sent_at`, `sent_24h`, `queued`) та `invalid`. Клієнт показує розділ лише коли `handshake` містить `outputs.read`. Назви платформ і каналів дає сервер.
+- `GET /outputs` - стан служб сервера, що публікують на інші платформи (scope `queue.read`, лише читання): `outputs[]` (`platform`, `generated_at`, `age_minutes`, `stopped`, `error`, `selection_at`, `channels[]`: `code`, `title`, `last_sent_at`, `sent_24h`, `queued`; `accepts_posts`, `posts[]`: `id`, `channel`, `state`, `error`, `at`) та `invalid`. Клієнт показує розділ лише коли `handshake` містить `outputs.read`. Назви платформ і каналів дає сервер.
 - `GET /published?channel=&hours=&limit=&offset=` - опубліковані рядки черги каналу за останні години (scope `queue.read`, лише читання): номер повідомлення Telegram, стан, час, заголовок і текст допису; для звірки з експортом каналу
 - `GET /queue`
 - `GET /queue/{id}`
@@ -29,6 +29,11 @@
 - publish.
 
 Сервер визначає доступ через scopes, зокрема `item.write`, `item.create`, `publish.write`. Клієнт не має права напряму змінювати БД.
+
+## Додаткова публікація на інші платформи
+Є лише коли `handshake` містить `outputs.publish` (хоч одна служба приймає дописи). Стан матеріалу для Telegram не змінюється.
+- `POST /outputs/render` `{item_id, draft_text?}` (scope `item.read`) - текст для платформи з матеріалу: `{text, limit}`; нічого не зберігає;
+- `POST /outputs/publish` `{platform, id, channel, text, item_id?, title?}` (scope `publish.write`) - ставить допис у чергу служби платформи: `{ok, state}`. `id` задає клієнт: повтор із тим самим номером нічого не дублює. Відмови 409: `unknown_platform`, `bad_id`, `platform_stopped`, `unknown_channel`, `text_empty_or_too_long`, `telegram_link`; 500 `queue_unavailable`. Підсумок видно в `GET /outputs`.
 
 ## Налаштування XLSX (scopes `settings.read`, `settings.write`)
 - `GET /settings/status` - чи є перевірений файл цього пристрою і чи можна відкотити;
