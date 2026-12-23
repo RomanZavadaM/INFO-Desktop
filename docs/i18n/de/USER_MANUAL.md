@@ -1,6 +1,6 @@
 # INFO Desktop — Benutzerhandbuch
 
-Aktuelle stabile Version: **0.1.8**. [Herunterladen](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.8)
+Aktuelle stabile Version: **0.1.9**. [Herunterladen](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.9)
 
 ## Zwei verschiedene Dinge
 

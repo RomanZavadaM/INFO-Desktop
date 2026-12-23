@@ -1,8 +1,8 @@
 # INFO Desktop — стан продукту
 
 ## Поточний стан — 23.12.2026
-- Версія: **0.1.8** (stable): [v0.1.8](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.8). Нове: панель «Інші платформи», команда `outputs`.
-- Перевірено на Windows зі справжнім сервером: `key status`, `key renew`, `diagnostics`, `published`, `outputs`. Не перевірено: саме попередження, вигляд панелі «Інші платформи», macOS, Linux.
+- Версія: **0.1.9** (stable): [v0.1.9](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.9). Нове: вкладки платформ із додатковою публікацією, вікно «Про програму».
+- Перевірено на Windows зі справжнім сервером: `key status`, `key renew`, `diagnostics`, `published`, `outputs`. Не перевірено: вкладки платформ і публікація з вікна, вікно «Про програму», саме попередження про ключ, macOS, Linux.
 
 ## Стан на 16.11.2026
 - Версія: **0.1.6** (stable, GitHub «Latest»): [v0.1.6](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.6), процес 43863709274 — SUCCESS; нове — форма «Перше налаштування».

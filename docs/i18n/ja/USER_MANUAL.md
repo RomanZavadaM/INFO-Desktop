@@ -1,6 +1,6 @@
 # INFO Desktop — ユーザーマニュアル
 
-現在の安定版： **0.1.8**. [ダウンロード](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.8)
+現在の安定版： **0.1.9**. [ダウンロード](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.9)
 
 ## 二つの異なる操作
 

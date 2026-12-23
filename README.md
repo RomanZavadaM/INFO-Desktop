@@ -4,7 +4,7 @@
 
 **INFO Desktop — настільне робоче місце редактора для серверів, сумісних з INFO.** Українська — основна й канонічна мова проєкту; інтерфейс і публічна документація підтримуються сімома мовами.
 
-**Поточна стабільна версія: 0.1.8** (Windows / Linux / macOS) — [завантажити](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.8). Нове: панель «Інші платформи» та консольна команда `outputs` (лише читання). Попередня стабільна: [0.1.7](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.7).
+**Поточна стабільна версія: 0.1.9** (Windows / Linux / macOS) — [завантажити](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.9). Нове: публікація на інші платформи з редактора й вікно «Про програму» з довідкою. Попередня стабільна: [0.1.8](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.8).
 
 **Мови / Languages / Sprachen / Idiomas / Langues / 언어 / 言語**
 

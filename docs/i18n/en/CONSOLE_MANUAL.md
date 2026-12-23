@@ -1,6 +1,6 @@
 # INFO Desktop console mode: manual
 
-Status: stable version 0.1.8. Two modes: through the open window and standalone.
+Status: stable version 0.1.9. Two modes: through the open window and standalone.
 
 ## What it is
 

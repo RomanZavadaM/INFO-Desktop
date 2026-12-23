@@ -2,10 +2,11 @@
 
 ## 現在の安定版：
 
-[v0.1.8](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.8) — 23.12.2026. 0.1.8 の新機能：「他のプラットフォーム」画面とコンソールコマンド `outputs`（読み取り専用）。
+[v0.1.9](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.9) — 23.12.2026. 0.1.9 の新機能：エディターから他のプラットフォームへの公開と、ヘルプ付きの「このアプリについて」画面。
 
 ## 過去のリリース
 
+- [v0.1.8](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.8)
 - [v0.1.7](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.7)
 - [v0.1.6](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.6)
 - [v0.1.5](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.5)

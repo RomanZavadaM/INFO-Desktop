@@ -1,6 +1,6 @@
 # INFO Desktop
 
-**INFO Desktop 0.1.8 — Windows / Linux / macOS:** [Herunterladen](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.8). Neu in 0.1.8: Ansicht «Weitere Plattformen» und Konsolenbefehl `outputs` (nur Lesen).
+**INFO Desktop 0.1.9 — Windows / Linux / macOS:** [Herunterladen](https://github.com/RomanZavadaM/INFO-Desktop/releases/tag/v0.1.9). Neu in 0.1.9: Veröffentlichung auf weiteren Plattformen aus dem Editor und ein Fenster «Über» mit Hilfe.
 
 ## Funktionen
 
@@ -50,6 +50,6 @@ Siehe [Build](../BUILD.md), [Benutzerhandbuch](../guides/USER_MANUAL.md), [Proto
 
 ## Release-Status
 
-Aktuell stabil ist **v0.1.8**. Pakete für Windows, Linux und macOS sind in den GitHub Releases veröffentlicht.
+Aktuell stabil ist **v0.1.9**. Pakete für Windows, Linux und macOS sind in den GitHub Releases veröffentlicht.
 
 **Copyright © 2026 Roman Zavada (Роман Завада). All rights reserved. Proprietary software.**

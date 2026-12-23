@@ -1,6 +1,6 @@
 # Mode console d'INFO Desktop : manuel
 
-État : version stable 0.1.8. Deux modes : par la fenêtre ouverte et autonome.
+État : version stable 0.1.9. Deux modes : par la fenêtre ouverte et autonome.
 
 ## Présentation
 

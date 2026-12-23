@@ -1,6 +1,6 @@
 # Modo consola de INFO Desktop: manual
 
-Estado: versión estable 0.1.8. Dos modos: a través de la ventana abierta y autónomo.
+Estado: versión estable 0.1.9. Dos modos: a través de la ventana abierta y autónomo.
 
 ## Qué es
 
