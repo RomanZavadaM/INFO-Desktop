@@ -133,6 +133,7 @@
   "outputs.last": "最後の投稿",
   "outputs.day": "過去24時間",
   "outputs.queued": "待機中",
+  "outputs.selection": "前回の選定",
   "outputs.never": "まだありません",
   "outputs.invalid": "読み取れない状態ファイル"
 }

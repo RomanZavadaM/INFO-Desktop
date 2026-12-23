@@ -133,6 +133,7 @@
   "outputs.last": "Última publicación",
   "outputs.day": "Últimas 24 h",
   "outputs.queued": "En cola",
+  "outputs.selection": "Última selección",
   "outputs.never": "ninguna todavía",
   "outputs.invalid": "Archivos de estado ilegibles"
 }

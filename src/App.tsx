@@ -186,7 +186,7 @@ function OutputsPanel({client,t,onError}:{client:InfoServerClient;t:(k:string)=>
    {o.stopped&&<div className="warning-banner">{t("outputs.stopped")}: {o.stopped}</div>}
    {o.error&&<div className="warning-banner">{t("outputs.error")}: {o.error}</div>}
    {o.age_minutes>20&&<div className="warning-banner">{t("outputs.stale")}: {o.age_minutes}</div>}
-   <small>{t("outputs.checked")}: {when(o.generated_at)}</small>
+   <small>{t("outputs.checked")}: {when(o.generated_at)}{o.selection_at&&` · ${t("outputs.selection")}: ${when(o.selection_at)}`}</small>
    <table className="outputs-table"><thead><tr><th>{t("outputs.channel")}</th><th>{t("outputs.last")}</th><th>{t("outputs.day")}</th><th>{t("outputs.queued")}</th></tr></thead>
     <tbody>{o.channels.map(c=><tr key={c.code}><td>{c.title||c.code}</td><td>{when(c.last_sent_at)}</td><td>{c.sent_24h??"-"}</td><td>{c.queued??"-"}</td></tr>)}</tbody></table>
   </div>)}

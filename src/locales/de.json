@@ -133,6 +133,7 @@
   "outputs.last": "Letzter Beitrag",
   "outputs.day": "Letzte 24 Std.",
   "outputs.queued": "In der Warteschlange",
+  "outputs.selection": "Letzte Auswahl",
   "outputs.never": "noch keiner",
   "outputs.invalid": "Unlesbare Statusdateien"
 }

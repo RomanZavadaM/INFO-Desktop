@@ -133,6 +133,7 @@
   "outputs.last": "Останній допис",
   "outputs.day": "За 24 год",
   "outputs.queued": "У черзі",
+  "outputs.selection": "Останній відбір",
   "outputs.never": "ще не було",
   "outputs.invalid": "Непридатних файлів стану"
 }

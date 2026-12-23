@@ -133,6 +133,7 @@
   "outputs.last": "Last post",
   "outputs.day": "Last 24 h",
   "outputs.queued": "Queued",
+  "outputs.selection": "Last selection",
   "outputs.never": "none yet",
   "outputs.invalid": "Unreadable status files"
 }

@@ -133,6 +133,7 @@
   "outputs.last": "마지막 게시",
   "outputs.day": "최근 24시간",
   "outputs.queued": "대기",
+  "outputs.selection": "마지막 선별",
   "outputs.never": "아직 없음",
   "outputs.invalid": "읽을 수 없는 상태 파일"
 }
